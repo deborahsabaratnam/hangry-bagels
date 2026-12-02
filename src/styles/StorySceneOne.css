@@ -1,0 +1,641 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+/* ==================================
+   SCENE ONE — BASE
+================================== */
+
+.story-scene-one {
+    --scene-ivory: #FFF9EF;
+    --scene-espresso: #302219;
+    --scene-caramel: #D6AE78;
+    --scene-mint: #D2E7D6;
+    --scene-yellow: #F9D548;
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 65px 5% 100px;
+
+    background: var(--scene-ivory);
+    color: var(--scene-espresso);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+
+/* ==================================
+   CHAPTER LABEL
+================================== */
+
+.scene-one-label {
+    margin: 0 0 40px;
+
+    font-size: clamp(10px, 0.85vw, 15px);
+
+    font-weight: 700;
+    letter-spacing: 0.22em;
+
+    text-align: center;
+
+    color: var(--scene-espresso);
+}
+
+
+/* ==================================
+   MAIN COMPOSITION
+================================== */
+
+.scene-one-composition {
+    position: relative;
+
+    width: 100%;
+    max-width: 1600px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==================================
+   CENTRED IMAGE
+================================== */
+
+.scene-one-image-wrapper {
+    position: relative;
+
+    width: 65%;
+    max-width: 1050px;
+
+    aspect-ratio: 16 / 9;
+
+    z-index: 1;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 40px rgba(48, 34, 25, 0.09);
+
+    will-change: transform, opacity;
+}
+
+.scene-one-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* ==================================
+   THOUGHT BUBBLE
+================================== */
+
+.scene-one-thought {
+    position: absolute;
+
+    left: 13%;
+    top: -5%;
+
+    width: clamp(200px, 20vw, 350px);
+
+    z-index: 5;
+
+    transform-origin: bottom right;
+
+    will-change: transform, opacity;
+}
+
+.scene-one-thought-floating {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 360 / 260;
+
+    animation:
+        scene-one-bubble-float 4s ease-in-out infinite;
+}
+
+
+/* CLOUD SHAPE */
+
+.scene-one-thought-cloud {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    filter: drop-shadow(4px 7px 0 rgba(48, 34, 25, 0.08));
+}
+
+
+/* BUBBLE TEXT */
+
+.scene-one-thought-body {
+    position: absolute;
+
+    top: 47%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 74%;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    font-size: clamp(15px, 1.3vw, 23px);
+
+    font-weight: 700;
+    line-height: 1.35;
+
+    text-align: center;
+
+    color: var(--scene-espresso);
+}
+
+
+/* ==================================
+   THOUGHT BUBBLE DOTS
+================================== */
+
+.scene-one-thought-dot {
+    position: absolute;
+
+    display: block;
+
+    background: var(--scene-mint);
+
+    border: 2px solid var(--scene-espresso);
+    border-radius: 50%;
+}
+
+.scene-one-thought-dot.dot-one {
+    width: 25px;
+    height: 25px;
+
+    right: -8px;
+    bottom: -5px;
+}
+
+.scene-one-thought-dot.dot-two {
+    width: 17px;
+    height: 17px;
+
+    right: -40px;
+    bottom: -27px;
+}
+
+.scene-one-thought-dot.dot-three {
+    width: 10px;
+    height: 10px;
+
+    right: -65px;
+    bottom: -42px;
+}
+
+/* ==================================
+   FLOATING TYPOGRAPHY
+================================== */
+
+.scene-one-headline {
+    position: absolute;
+
+    right: 0;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    z-index: 4;
+
+    font-family: 'Lilita One', sans-serif;
+
+    font-size: clamp(38px, 5.5vw, 105px);
+
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+
+    pointer-events: none;
+}
+
+.scene-one-word {
+    display: block;
+
+    will-change: transform, opacity;
+}
+
+.scene-one-word>span {
+    display: block;
+}
+
+
+/* ONE */
+
+.scene-one-word.word-one {
+    color: var(--scene-espresso);
+}
+
+.scene-one-word.word-one>span {
+    animation:
+        scene-one-float-a 3.4s ease-in-out infinite;
+}
+
+
+/* LITTLE */
+
+.scene-one-word.word-two {
+    color: var(--scene-caramel);
+}
+
+.scene-one-word.word-two>span {
+    animation:
+        scene-one-float-b 4.2s ease-in-out infinite;
+}
+
+
+/* IDEA */
+
+.scene-one-word.word-three {
+    color: var(--scene-espresso);
+
+    font-size: 1.15em;
+}
+
+.scene-one-word.word-three>span {
+    animation:
+        scene-one-float-c 3.8s ease-in-out infinite;
+}
+
+
+/* ==================================
+   DECORATIVE STARS
+================================== */
+
+.scene-one-star {
+    position: absolute;
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+.scene-one-star svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    animation:
+        scene-one-star-float 4s ease-in-out infinite;
+}
+
+.scene-one-star.star-one {
+    width: clamp(30px, 4vw, 65px);
+
+    left: 8%;
+    bottom: 18%;
+
+    color: var(--scene-yellow);
+}
+
+.scene-one-star.star-two {
+    width: clamp(20px, 2.5vw, 45px);
+
+    right: 7%;
+    bottom: 5%;
+
+    color: var(--scene-yellow);
+}
+
+.scene-one-star.star-three {
+    width: clamp(16px, 2vw, 35px);
+
+    right: 12%;
+    top: 2%;
+
+    color: var(--scene-caramel);
+}
+
+.scene-one-star.star-two svg {
+    animation-delay: -1.2s;
+}
+
+.scene-one-star.star-three svg {
+    animation-delay: -2s;
+}
+
+
+/* ==================================
+   SUPPORTING DESCRIPTION
+================================== */
+
+.scene-one-description {
+    max-width: 850px;
+
+    margin: 40px 0 0;
+
+    font-size: clamp(16px, 1.45vw, 26px);
+
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+
+    color: var(--scene-espresso);
+}
+
+
+/* ==================================
+   PROGRESS INDICATOR
+================================== */
+
+.scene-one-progress {
+    position: absolute;
+
+    left: 5%;
+    right: 5%;
+    bottom: 4%;
+}
+
+.scene-one-progress-labels {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.scene-one-progress-track {
+    width: 100%;
+    height: 2px;
+
+    background: rgba(48, 34, 25, 0.15);
+}
+
+.scene-one-progress-fill {
+    width: 16.6667%;
+    height: 100%;
+
+    background: var(--scene-espresso);
+}
+
+
+/* ==================================
+   CONTINUOUS FLOATING ANIMATIONS
+================================== */
+
+@keyframes scene-one-bubble-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(-2deg);
+    }
+}
+
+@keyframes scene-one-float-a {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-7deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-3deg);
+    }
+}
+
+@keyframes scene-one-float-b {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(5deg);
+    }
+
+    50% {
+        transform: translateY(10px) rotate(1deg);
+    }
+}
+
+@keyframes scene-one-float-c {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(3deg);
+    }
+}
+
+@keyframes scene-one-star-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(20deg);
+    }
+}
+
+
+/* ==================================
+   TABLET
+================================== */
+
+@media (max-width: 1024px) {
+
+    .scene-one-image-wrapper {
+        width: 70%;
+    }
+
+    .scene-one-thought {
+        left: 0;
+        top: -5%;
+
+        width: 190px;
+    }
+
+    .scene-one-thought-body {
+        padding: 20px 16px;
+
+        font-size: 16px;
+    }
+
+    .scene-one-headline {
+        font-size: 6vw;
+    }
+}
+
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 768px) {
+
+    .story-scene-one {
+        padding: 45px 5% 90px;
+    }
+
+    .scene-one-label {
+        margin-bottom: 30px;
+
+        font-size: 10px;
+    }
+
+    .scene-one-composition {
+        display: flex;
+        flex-direction: column;
+
+        padding-top: 125px;
+        padding-bottom: 100px;
+    }
+
+    .scene-one-image-wrapper {
+        width: 100%;
+
+        border-radius: 7px;
+    }
+
+    .scene-one-thought {
+        left: 0;
+        top: 0;
+
+        width: 190px;
+    }
+
+    .scene-one-thought-body {
+        padding: 18px;
+
+        font-size: 15px;
+    }
+
+    .scene-one-thought-dot.dot-one {
+        width: 18px;
+        height: 18px;
+
+        right: 10px;
+        bottom: -19px;
+    }
+
+    .scene-one-thought-dot.dot-two {
+        width: 12px;
+        height: 12px;
+
+        right: 0;
+        bottom: -34px;
+    }
+
+    .scene-one-thought-dot.dot-three {
+        width: 7px;
+        height: 7px;
+
+        right: -8px;
+        bottom: -45px;
+    }
+
+    .scene-one-headline {
+        top: auto;
+        bottom: 10px;
+
+        left: 0;
+        right: 0;
+
+        transform: none;
+
+        flex-direction: row;
+        justify-content: center;
+
+        gap: 0.15em;
+
+        font-size: clamp(30px, 9vw, 55px);
+    }
+
+    .scene-one-star.star-one {
+        left: 4%;
+        bottom: 75px;
+
+        width: 30px;
+    }
+
+    .scene-one-star.star-two {
+        right: 3%;
+        bottom: 80px;
+
+        width: 25px;
+    }
+
+    .scene-one-star.star-three {
+        right: 15%;
+        top: 35px;
+
+        width: 35px;
+    }
+
+    .scene-one-description {
+        max-width: 330px;
+
+        margin-top: 10px;
+
+        font-size: 17px;
+    }
+
+    .scene-one-progress-labels {
+        font-size: 9px;
+    }
+}
+
+
+/* ==================================
+   REDUCED MOTION
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scene-one-thought-floating,
+    .scene-one-word>span,
+    .scene-one-star svg {
+        animation: none;
+    }
+}

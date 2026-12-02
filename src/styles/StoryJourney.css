@@ -1,0 +1,446 @@
+/* ==================================
+   MASTER STORY CONTAINER
+================================== */
+
+.story-journey {
+
+    --journey-background: #FFF9EF;
+
+    position: relative;
+
+    width: 100%;
+
+    height: calc(var(--scene-count) * 130vh + 260vh);
+
+    height: calc(var(--scene-count) * 130svh + 260svh);
+
+    background: var(--journey-background);
+
+    overflow: visible;
+}
+
+
+/* ==================================
+   STICKY VIEWPORT
+================================== */
+
+.story-journey-stage {
+
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100vh;
+
+    height: 100svh;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    background: var(--journey-background);
+}
+
+
+/* ==================================
+   OVERLAPPING SCENES
+================================== */
+
+.journey-scene {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    opacity: 0;
+
+    visibility: visible;
+
+    background: transparent;
+
+    pointer-events: none;
+
+    will-change: opacity;
+}
+
+.journey-scene:first-child {
+
+    opacity: 1;
+}
+
+
+/* ==================================
+   SHARED SCENE DIMENSIONS
+================================== */
+
+.journey-scene>section {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    padding: 35px 5% 65px;
+
+    box-sizing: border-box;
+
+    background: transparent;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: visible;
+}
+
+
+/* ==================================
+   SHARED COMPOSITION
+================================== */
+
+.story-journey :is(.scene-one-composition,
+    .scene-two-composition,
+    .scene-three-composition,
+    .scene-four-composition) {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1800px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+/* ==================================
+   SHARED IMAGE DIMENSIONS
+================================== */
+
+.story-journey .journey-image {
+
+    position: relative;
+
+    width: 65%;
+
+    max-width: 1250px;
+
+    aspect-ratio: 16 / 9;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    will-change: transform;
+}
+
+.story-journey .journey-image img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* ==================================
+   SHARED CHAPTER LABELS
+================================== */
+
+.story-journey :is(.scene-one-label,
+    .scene-two-label,
+    .scene-three-label,
+    .scene-four-label) {
+
+    margin: 0 0 25px;
+
+    flex-shrink: 0;
+}
+
+
+/* ==================================
+   SHARED DESCRIPTIONS
+================================== */
+
+.story-journey :is(.scene-one-description,
+    .scene-two-description,
+    .scene-three-description,
+    .scene-four-description) {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 28px 0 0;
+
+    font-size: clamp(16px, 1.4vw, 26px);
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    flex-shrink: 0;
+
+    /* Reserve two lines to keep image
+       positions consistent between scenes. */
+
+    min-height: 2.8em;
+}
+
+
+/* ==================================
+   SHARED PROGRESS POSITION
+================================== */
+
+.story-journey :is(.scene-one-progress,
+    .scene-two-progress,
+    .scene-three-progress,
+    .scene-four-progress) {
+
+    position: absolute;
+
+    left: 5%;
+
+    right: 5%;
+
+    bottom: 3%;
+}
+
+
+/* ==================================
+   TABLET
+================================== */
+
+@media (max-width: 1024px) {
+
+    .story-journey .journey-image {
+
+        width: 70%;
+
+        max-width: none;
+    }
+
+    .story-journey :is(.scene-one-description,
+        .scene-two-description,
+        .scene-three-description,
+        .scene-four-description) {
+
+        margin-top: 25px;
+    }
+}
+
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 768px) {
+
+    .story-journey {
+
+        height: calc(var(--scene-count) * 140svh + 260svh);
+    }
+
+    .journey-scene>section {
+
+        padding: 25px 5% 60px;
+    }
+
+    .story-journey .journey-image {
+
+        width: 100%;
+
+        max-width: none;
+
+        border-radius: 7px;
+    }
+
+    .story-journey :is(.scene-one-composition,
+        .scene-two-composition,
+        .scene-three-composition,
+        .scene-four-composition) {
+
+        padding-top: 155px;
+
+        padding-bottom: 115px;
+    }
+
+    .story-journey :is(.scene-one-label,
+        .scene-two-label,
+        .scene-three-label,
+        .scene-four-label) {
+
+        margin-bottom: 20px;
+    }
+
+    .story-journey :is(.scene-one-description,
+        .scene-two-description,
+        .scene-three-description,
+        .scene-four-description) {
+
+        max-width: 340px;
+
+        margin-top: 10px;
+
+        font-size: 16px;
+
+        min-height: 4.2em;
+    }
+}
+
+
+/* ==================================
+   SHORT DESKTOP VIEWPORTS
+================================== */
+
+@media (min-width: 769px) and (max-height: 750px) {
+
+    .journey-scene>section {
+
+        padding-top: 20px;
+
+        padding-bottom: 55px;
+    }
+
+    .story-journey .journey-image {
+
+        width: min(65%,
+                calc((100svh - 180px) * 16 / 9));
+    }
+
+    .story-journey :is(.scene-one-label,
+        .scene-two-label,
+        .scene-three-label,
+        .scene-four-label) {
+
+        margin-bottom: 18px;
+    }
+
+    .story-journey :is(.scene-one-description,
+        .scene-two-description,
+        .scene-three-description,
+        .scene-four-description) {
+
+        margin-top: 18px;
+
+        font-size: clamp(15px, 1.3vw, 22px);
+    }
+}
+
+
+/* ==================================
+   SHORT MOBILE VIEWPORTS
+================================== */
+
+@media (max-width: 768px) and (max-height: 700px) {
+
+    .story-journey :is(.scene-one-composition,
+        .scene-two-composition,
+        .scene-three-composition,
+        .scene-four-composition) {
+
+        padding-top: 125px;
+
+        padding-bottom: 85px;
+    }
+
+    .story-journey .scene-one-thought,
+    .story-journey .scene-two-bubble {
+
+        width: 165px;
+    }
+
+    .story-journey .scene-two-bubble-text {
+
+        font-size: 20px;
+    }
+
+    .story-journey .scene-three-clock {
+
+        width: 125px;
+    }
+
+    .story-journey .scene-four-stamp {
+
+        width: 135px;
+    }
+
+    .story-journey .scene-four-stamp-title {
+
+        font-size: 32px;
+    }
+
+    .story-journey :is(.scene-one-description,
+        .scene-two-description,
+        .scene-three-description,
+        .scene-four-description) {
+
+        font-size: 14px;
+    }
+}
+
+
+/* ==================================
+   REDUCED MOTION
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .story-journey {
+
+        height: auto;
+    }
+
+    .story-journey-stage {
+
+        position: relative;
+
+        height: auto;
+
+        overflow: visible;
+    }
+
+    .journey-scene {
+
+        position: relative;
+
+        opacity: 1;
+
+        visibility: visible;
+
+        height: auto;
+
+        pointer-events: auto;
+    }
+
+    .journey-scene>section {
+
+        height: auto;
+
+        min-height: 100svh;
+    }
+}

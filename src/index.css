@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --color-ivory: #FFF9EF;
+  --color-espresso: #302219;
+  --color-beige: #D6AE78;
+  --color-chocolate: #86502F;
+  --color-yellow: #F9D548;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-espresso);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+img {
+  display: block;
+}

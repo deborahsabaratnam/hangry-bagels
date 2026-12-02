@@ -1,0 +1,522 @@
+/* ==================================
+   SCENE THREE — BASE
+================================== */
+
+.story-scene-three {
+
+    --scene-ivory: #FFF9EF;
+    --scene-espresso: #302219;
+    --scene-caramel: #D6AE78;
+    --scene-mint: #D2E7D6;
+    --scene-yellow: #F9D548;
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 100svh;
+
+    padding: 65px 5% 100px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--scene-ivory);
+
+    color: var(--scene-espresso);
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+
+/* ==================================
+   CHAPTER LABEL
+================================== */
+
+.scene-three-label {
+
+    margin: 0 0 40px;
+
+    font-size: clamp(10px, 0.85vw, 15px);
+
+    font-weight: 700;
+
+    letter-spacing: 0.22em;
+
+    text-align: center;
+}
+
+
+/* ==================================
+   MAIN COMPOSITION
+================================== */
+
+.scene-three-composition {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 1800px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+
+/* ==================================
+   MAIN IMAGE
+================================== */
+
+.scene-three-image-wrapper {
+
+    position: relative;
+
+    width: 65%;
+
+    max-width: 1250px;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    z-index: 1;
+
+    box-shadow:
+        0 15px 40px rgba(48, 34, 25, 0.09);
+}
+
+.scene-three-image {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* ==================================
+   ANALOGUE CLOCK
+================================== */
+
+.scene-three-clock {
+
+    position: absolute;
+
+    left: 1%;
+
+    top: 12%;
+
+    width: clamp(170px, 20vw, 350px);
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
+}
+
+.scene-three-clock-floating {
+
+    width: 100%;
+
+    animation:
+        scene-three-clock-float 4s ease-in-out infinite;
+}
+
+.scene-three-clock svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    overflow: visible;
+}
+
+
+/* ==================================
+   ROCK HARD TYPOGRAPHY
+================================== */
+
+.scene-three-impact {
+
+    position: absolute;
+
+    right: 0;
+
+    top: 25%;
+
+    width: 25%;
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
+}
+
+.scene-three-headline {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    margin: 0;
+
+    font-family: 'Lilita One', sans-serif;
+
+    font-size: clamp(42px, 7vw, 125px);
+
+    font-weight: 400;
+
+    line-height: 0.9;
+
+    letter-spacing: -0.055em;
+
+    color: var(--scene-espresso);
+
+    z-index: 2;
+}
+
+.scene-three-rock {
+
+    display: block;
+
+    transform: rotate(7deg);
+}
+
+.scene-three-hard {
+
+    display: block;
+
+    font-size: 1.12em;
+
+    transform: rotate(-6deg);
+
+    color: var(--scene-espresso);
+}
+
+.scene-three-impact-lines {
+
+    position: absolute;
+
+    left: -10%;
+
+    top: -25%;
+
+    width: 120%;
+
+    height: 150%;
+
+    z-index: 1;
+
+    overflow: visible;
+}
+
+
+/* ==================================
+   DECORATIVE STARS
+================================== */
+
+.scene-three-star {
+
+    position: absolute;
+
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+.scene-three-star svg {
+
+    display: block;
+
+    width: 100%;
+
+    animation:
+        scene-three-star-float 4s ease-in-out infinite;
+}
+
+.scene-three-star.star-one {
+
+    left: 9%;
+
+    bottom: 10%;
+
+    width: clamp(25px, 4vw, 65px);
+
+    color: var(--scene-yellow);
+}
+
+.scene-three-star.star-two {
+
+    right: 9%;
+
+    bottom: 5%;
+
+    width: clamp(20px, 3vw, 45px);
+
+    color: var(--scene-caramel);
+}
+
+.scene-three-star.star-two svg {
+
+    animation-delay: -1.5s;
+}
+
+
+/* ==================================
+   SUPPORTING DESCRIPTION
+================================== */
+
+.scene-three-description {
+
+    max-width: 850px;
+
+    margin: 40px 0 0;
+
+    font-size: clamp(16px, 1.45vw, 26px);
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    will-change: opacity, transform;
+}
+
+
+/* ==================================
+   CHAPTER PROGRESS
+================================== */
+
+.scene-three-progress {
+
+    position: absolute;
+
+    left: 5%;
+
+    right: 5%;
+
+    bottom: 4%;
+}
+
+.scene-three-progress-labels {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+}
+
+.scene-three-progress-track {
+
+    width: 100%;
+
+    height: 2px;
+
+    background: rgba(48, 34, 25, 0.15);
+}
+
+.scene-three-progress-fill {
+
+    width: 50%;
+
+    height: 100%;
+
+    background: var(--scene-espresso);
+}
+
+
+/* ==================================
+   CONTINUOUS FLOATING ANIMATIONS
+================================== */
+
+@keyframes scene-three-clock-float {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0) rotate(-8deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-10px) rotate(-4deg);
+    }
+}
+
+@keyframes scene-three-star-float {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0) rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px) rotate(20deg);
+    }
+}
+
+
+/* ==================================
+   TABLET
+================================== */
+
+@media (max-width: 1024px) {
+
+    .scene-three-clock {
+
+        width: 23vw;
+
+        left: 0;
+    }
+
+    .scene-three-headline {
+
+        font-size: 7.5vw;
+    }
+}
+
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 768px) {
+
+    .scene-three-composition {
+
+        flex-direction: column;
+
+        padding-top: 140px;
+
+        padding-bottom: 105px;
+    }
+
+    .scene-three-image-wrapper {
+
+        width: 100%;
+    }
+
+    .scene-three-clock {
+
+        width: 150px;
+
+        left: 4%;
+
+        top: -5px;
+    }
+
+    .scene-three-impact {
+
+        top: auto;
+
+        bottom: 15px;
+
+        left: 0;
+
+        right: 0;
+
+        width: 100%;
+    }
+
+    .scene-three-headline {
+
+        flex-direction: row;
+
+        justify-content: center;
+
+        gap: 0.12em;
+
+        font-size: clamp(35px, 10vw, 60px);
+    }
+
+    .scene-three-impact-lines {
+
+        display: none;
+    }
+
+    .scene-three-star.star-one {
+
+        left: auto;
+
+        right: 15%;
+
+        top: 40px;
+
+        bottom: auto;
+
+        width: 40px;
+    }
+
+    .scene-three-star.star-two {
+
+        right: 3%;
+
+        bottom: 80px;
+
+        width: 25px;
+    }
+
+    .scene-three-description {
+
+        max-width: 330px;
+
+        margin-top: 10px;
+
+        font-size: 17px;
+    }
+
+    .scene-three-progress-labels {
+
+        font-size: 9px;
+    }
+}
+
+
+/* ==================================
+   REDUCED MOTION
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scene-three-clock-floating,
+    .scene-three-star svg {
+
+        animation: none;
+    }
+}

@@ -1,0 +1,264 @@
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 28px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: transparent;
+    color: #302219;
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+/* BRAND NAME */
+
+.navbar-brand {
+    display: inline-block;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: clamp(22px, 2.2vw, 34px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.055em;
+
+    white-space: nowrap;
+    color: #302219;
+    text-decoration: none;
+
+    transition: opacity 0.3s ease;
+}
+
+.navbar-brand:hover {
+    opacity: 0.75;
+}
+
+/* NAVIGATION */
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.navbar-link {
+    position: relative;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #302219;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #302219;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.navbar-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* NEXT DROP BUTTON */
+
+.navbar-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 14px 24px;
+
+    background: #302219;
+    color: #FFF9EF;
+    border: 1px solid #302219;
+    border-radius: 100px;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.navbar-cta svg {
+    transition: transform 0.3s ease;
+}
+
+.navbar-cta:hover {
+    background: transparent;
+    color: #302219;
+}
+
+.navbar-cta:hover svg {
+    transform: translate(2px, -2px);
+}
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+    outline: 2px solid #86502F;
+    outline-offset: 6px;
+}
+
+/* MOBILE TOGGLE */
+
+.navbar-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+
+    background: transparent;
+    border: 1px solid #302219;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: #302219;
+    transition: transform 0.3s ease;
+}
+
+.navbar-toggle.is-active span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+}
+
+.navbar-toggle.is-active span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+}
+
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 24px 5%;
+    }
+
+    .navbar-links {
+        gap: 26px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 20px 6%;
+    }
+
+    .navbar-brand {
+        font-size: clamp(19px, 5vw, 25px);
+    }
+
+    .navbar-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .navbar-links {
+        position: absolute;
+        top: calc(100% + 5px);
+        left: 6%;
+        right: 6%;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 28px;
+
+        background: #FFF9EF;
+        border: 1px solid rgba(48, 34, 25, 0.15);
+        border-radius: 18px;
+    }
+
+    .navbar-links.is-open {
+        display: flex;
+    }
+
+    .navbar-link {
+        font-size: 17px;
+        align-self: flex-start;
+    }
+
+    .navbar-cta {
+        justify-content: space-between;
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navbar *,
+    .navbar *::after {
+        transition: none;
+    }
+}
+
+.navbar-story {
+    color: #FFF9EF;
+}
+
+.navbar-story .navbar-brand,
+.navbar-story .navbar-link {
+    color: #FFF9EF;
+}
+
+.navbar-story .navbar-cta {
+    background: #FFF9EF;
+    color: #302219;
+}
+
+.navbar-story .navbar-toggle span {
+    background: #FFF9EF;
+}
+
+.navbar-story .active-link {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+@media (max-width: 768px) {
+    .navbar-story .navbar-links.is-open {
+        background: #302219;
+    }
+}
+
+body:has(.story-intro) .navbar {
+    color: #302219;
+}
+
+body:has(.story-intro) .navbar-brand,
+body:has(.story-intro) .navbar-link {
+    color: #302219;
+}
+
+body:has(.story-intro) .navbar-cta {
+    background: #302219;
+    color: #FFF9EF;
+    border-color: #302219;
+}
+
+body:has(.story-intro) .navbar-toggle span {
+    background: #302219;
+}

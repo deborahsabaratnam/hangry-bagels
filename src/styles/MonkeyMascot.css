@@ -1,0 +1,121 @@
+.monkey-mascot {
+    position: relative;
+    width: clamp(220px, 28vw, 420px);
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+.monkey-mascot svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* ========================================
+   BODY ANIMATION ORIGINS
+======================================== */
+
+.monkey-character {
+    transform-box: view-box;
+    transform-origin: 300px 90px;
+}
+
+.monkey-head {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+
+.monkey-torso {
+    transform-box: fill-box;
+    transform-origin: center top;
+}
+
+.monkey-tail {
+    transform-box: fill-box;
+    transform-origin: left bottom;
+}
+
+.monkey-left-leg,
+.monkey-right-leg {
+    transform-box: fill-box;
+    transform-origin: center top;
+}
+
+/* ========================================
+   KEEP EYES STATIONARY
+======================================== */
+
+.monkey-left-eye,
+.monkey-right-eye,
+.monkey-left-pupil,
+.monkey-right-pupil {
+    transform: none !important;
+}
+
+/* ========================================
+   EYELID ANIMATION
+======================================== */
+
+.monkey-eyelid {
+    transform-box: fill-box;
+    transform-origin: center top;
+    transform: scaleY(0);
+
+    animation: monkey-blink 7s infinite;
+}
+
+@keyframes monkey-blink {
+
+    0%,
+    40% {
+        transform: scaleY(0);
+    }
+
+    41.5% {
+        transform: scaleY(1);
+    }
+
+    44%,
+    85% {
+        transform: scaleY(0);
+    }
+
+    86.5% {
+        transform: scaleY(1);
+    }
+
+    89%,
+    100% {
+        transform: scaleY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+    .monkey-mascot {
+        width: clamp(180px, 48vw, 300px);
+    }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .monkey-eyelid {
+        animation: none;
+        transform: scaleY(0);
+    }
+}
+
+/* LOOK TOWARDS THE BAGEL */
+
+.hero-monkey .monkey-left-pupil,
+.hero-monkey .monkey-right-pupil {
+    translate: -7px 0;
+}

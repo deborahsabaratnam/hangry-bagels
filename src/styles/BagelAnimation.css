@@ -1,0 +1,240 @@
+/* ========================================
+   BAGEL ANIMATION CONTAINER
+======================================== */
+
+.bagel-animation {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    z-index: 30;
+    isolation: isolate;
+}
+
+/* ========================================
+   BAGEL TRACK
+======================================== */
+
+.bagel-track {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================
+   STICKY BAGEL
+======================================== */
+
+.bagel-sticky {
+    position: sticky;
+    top: 0;
+
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 3;
+}
+
+/* ========================================
+   HORIZONTAL POSITION WRAPPER
+======================================== */
+
+.bagel-position {
+    position: relative;
+
+    width: var(--hero-bagel-size,
+            clamp(200px, 30vw, 400px));
+
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
+
+    /* Initial position inside the hero frame */
+
+    transform: translateX(var(--hero-bagel-offset, 0px));
+
+    will-change: transform;
+}
+
+/* ========================================
+   BAGEL STACK
+======================================== */
+
+.bagel-stack {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    transform-origin: center center;
+
+    will-change: transform;
+}
+
+/* ========================================
+   BAGEL IMAGE STAGES
+======================================== */
+
+.bagel-stage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* PLAIN BAGEL */
+
+.plain-bagel {
+    z-index: 1;
+}
+
+/* SESAME BAGEL */
+
+.sesame-bagel {
+    z-index: 2;
+    opacity: 0;
+}
+
+/* SESAME AND POPPY BAGEL */
+
+.poppy-bagel {
+    z-index: 3;
+    opacity: 0;
+}
+
+/* EVERYTHING BAGEL */
+
+.everything-bagel {
+    z-index: 4;
+    opacity: 0;
+
+    filter: none;
+
+    will-change: opacity, filter;
+}
+
+/* ========================================
+   TOPPING PARTICLES
+======================================== */
+
+.topping-particles {
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+/* Shared styling for all falling toppings:
+   Sesame, poppy, garlic, onion and sea salt */
+
+.topping-particle {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    height: auto;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
+}
+
+/* ========================================
+   EMPTY CERAMIC PLATE
+======================================== */
+
+.bagel-plate {
+    position: absolute;
+
+    bottom: -15vh;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: clamp(320px, 55vw, 750px);
+    height: auto;
+
+    z-index: 1;
+}
+
+/* ========================================
+   HIDDEN FINAL BAGEL REFERENCE
+======================================== */
+
+.final-bagel {
+    position: absolute;
+
+    bottom: -15vh;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: clamp(320px, 55vw, 750px);
+    height: auto;
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+/* ========================================
+   FINAL SEED POP EFFECT
+======================================== */
+
+.pop-particles {
+    position: absolute;
+    inset: 0;
+
+    z-index: 6;
+
+    pointer-events: none;
+
+    overflow: visible;
+}
+
+.pop-particle {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    display: block;
+
+    height: auto;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    will-change: transform, opacity;
+
+    filter: drop-shadow(1px 2px 1px rgba(48, 34, 25, 0.15));
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pop-particles {
+        display: none;
+    }
+
+}
