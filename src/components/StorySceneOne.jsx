@@ -1,9 +1,5 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
 import '../styles/StorySceneOne.css';
-
-const sceneImage =
-    `${import.meta.env.BASE_URL}images/story/scene-01.webp`;
+import StudyRoomIllustration from './StudyRoomIllustration';
 
 function StorySceneOne() {
 
@@ -21,18 +17,11 @@ function StorySceneOne() {
 
             <div className="scene-one-composition">
 
-                {/* CENTRED IMAGE */}
+                {/* CENTRED ANIMATED ILLUSTRATION */}
 
                 <div className="scene-one-image-wrapper journey-image">
 
-                    <img
-                        className="scene-one-image"
-                        src={sceneImage}
-                        alt="A medical student imagining making bagels for her family"
-                        loading="eager"
-                        decoding="async"
-                        onLoad={() => ScrollTrigger.refresh()}
-                    />
+                    <StudyRoomIllustration />
 
                 </div>
 

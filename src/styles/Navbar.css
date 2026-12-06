@@ -1,7 +1,87 @@
-.navbar {
+/* ========================================
+   SITE HEADER
+======================================== */
+
+.site-header {
+    --header-espresso: #302219;
+    --header-ivory: #FFF9EF;
+    --header-caramel: #D6AE78;
+
     position: absolute;
     top: 0;
     left: 0;
+    width: 100%;
+
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   NEXT DROP ANNOUNCEMENT BANNER
+======================================== */
+
+.announcement-banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 34px;
+    padding: 9px 5%;
+
+    background: var(--header-espresso);
+    color: var(--header-ivory);
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+
+    transition: background-color 0.3s ease;
+}
+
+.announcement-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: var(--header-caramel);
+    font-weight: 800;
+}
+
+.announcement-link svg {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.announcement-banner:hover {
+    background: #493326;
+}
+
+.announcement-banner:hover .announcement-link svg {
+    transform: translate(3px, -3px);
+}
+
+.announcement-banner:focus-visible {
+    outline: 2px solid var(--header-caramel);
+    outline-offset: -4px;
+}
+
+
+/* ========================================
+   MAIN NAVBAR
+======================================== */
+
+.navbar {
+    position: relative;
     width: 100%;
     padding: 28px 5%;
 
@@ -10,12 +90,15 @@
     justify-content: space-between;
 
     background: transparent;
-    color: #302219;
+    color: var(--header-espresso);
+
     box-sizing: border-box;
-    z-index: 100;
 }
 
-/* BRAND NAME */
+
+/* ========================================
+   BRAND NAME
+======================================== */
 
 .navbar-brand {
     display: inline-block;
@@ -27,7 +110,7 @@
     letter-spacing: -0.055em;
 
     white-space: nowrap;
-    color: #302219;
+    color: var(--header-espresso);
     text-decoration: none;
 
     transition: opacity 0.3s ease;
@@ -37,7 +120,10 @@
     opacity: 0.75;
 }
 
-/* NAVIGATION */
+
+/* ========================================
+   NAVIGATION LINKS
+======================================== */
 
 .navbar-links {
     display: flex;
@@ -47,51 +133,66 @@
 
 .navbar-link {
     position: relative;
+
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 15px;
     font-weight: 600;
-    color: #302219;
+
+    color: var(--header-espresso);
     text-decoration: none;
     white-space: nowrap;
 }
 
 .navbar-link::after {
     content: '';
+
     position: absolute;
     bottom: -5px;
     left: 0;
+
     width: 100%;
     height: 1px;
-    background: #302219;
+
+    background: var(--header-espresso);
+
     transform: scaleX(0);
     transform-origin: right;
+
     transition: transform 0.3s ease;
 }
 
-.navbar-link:hover::after {
+.navbar-link:hover::after,
+.navbar-link.active-link::after {
     transform: scaleX(1);
     transform-origin: left;
 }
 
-/* NEXT DROP BUTTON */
+
+/* ========================================
+   PRE-ORDER BUTTON
+======================================== */
 
 .navbar-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 18px;
+
     padding: 14px 24px;
 
-    background: #302219;
-    color: #FFF9EF;
-    border: 1px solid #302219;
+    background: var(--header-espresso);
+    color: var(--header-ivory);
+
+    border: 1px solid var(--header-espresso);
     border-radius: 100px;
 
     font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 14px;
     font-weight: 600;
+
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
 
     transition:
         background-color 0.3s ease,
@@ -104,7 +205,7 @@
 
 .navbar-cta:hover {
     background: transparent;
-    color: #302219;
+    color: var(--header-espresso);
 }
 
 .navbar-cta:hover svg {
@@ -117,25 +218,34 @@
     outline-offset: 6px;
 }
 
-/* MOBILE TOGGLE */
+
+/* ========================================
+   MOBILE MENU TOGGLE
+======================================== */
 
 .navbar-toggle {
     display: none;
+
     width: 44px;
     height: 44px;
     padding: 10px;
 
     background: transparent;
-    border: 1px solid #302219;
+
+    border: 1px solid var(--header-espresso);
     border-radius: 50%;
+
     cursor: pointer;
 }
 
 .navbar-toggle span {
     display: block;
+
     width: 100%;
     height: 1.5px;
-    background: #302219;
+
+    background: var(--header-espresso);
+
     transition: transform 0.3s ease;
 }
 
@@ -147,7 +257,13 @@
     transform: translateY(-3.75px) rotate(-45deg);
 }
 
+
+/* ========================================
+   TABLET
+======================================== */
+
 @media (max-width: 1024px) {
+
     .navbar {
         padding: 24px 5%;
     }
@@ -155,9 +271,34 @@
     .navbar-links {
         gap: 26px;
     }
+
 }
 
+
+/* ========================================
+   MOBILE
+======================================== */
+
 @media (max-width: 768px) {
+
+    .announcement-banner {
+        min-height: 32px;
+        padding: 8px 4%;
+        gap: 6px;
+
+        font-size: 8px;
+        letter-spacing: 0.06em;
+    }
+
+    .announcement-link {
+        gap: 3px;
+    }
+
+    .announcement-link svg {
+        width: 11px;
+        height: 11px;
+    }
+
     .navbar {
         padding: 20px 6%;
     }
@@ -184,9 +325,11 @@
         flex-direction: column;
         align-items: stretch;
         gap: 24px;
+
         padding: 28px;
 
-        background: #FFF9EF;
+        background: var(--header-ivory);
+
         border: 1px solid rgba(48, 34, 25, 0.15);
         border-radius: 18px;
     }
@@ -205,60 +348,114 @@
         width: 100%;
         box-sizing: border-box;
     }
+
 }
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .navbar *,
-    .navbar *::after {
+    .site-header *,
+    .site-header *::after {
         transition: none;
     }
+
 }
 
-.navbar-story {
-    color: #FFF9EF;
+/* ========================================
+   DARK MENU PAGE HEADER
+======================================== */
+
+/* Announcement banner */
+
+.site-header:has(.navbar-menu) .announcement-banner {
+    background: var(--header-caramel);
+    color: var(--header-espresso);
 }
 
-.navbar-story .navbar-brand,
-.navbar-story .navbar-link {
-    color: #FFF9EF;
+.site-header:has(.navbar-menu) .announcement-link {
+    color: var(--header-espresso);
+    font-weight: 800;
 }
 
-.navbar-story .navbar-cta {
-    background: #FFF9EF;
-    color: #302219;
+.site-header:has(.navbar-menu) .announcement-banner:hover {
+    background: #E5C392;
 }
 
-.navbar-story .navbar-toggle span {
-    background: #FFF9EF;
+.site-header:has(.navbar-menu) .announcement-banner:focus-visible {
+    outline-color: var(--header-espresso);
 }
 
-.navbar-story .active-link {
-    text-decoration: underline;
-    text-underline-offset: 6px;
+/* Navbar */
+
+.navbar-menu {
+    color: var(--header-ivory);
 }
+
+.navbar-menu .navbar-brand {
+    color: var(--header-ivory);
+}
+
+/* Navigation links */
+
+.navbar-menu .navbar-link {
+    color: var(--header-ivory);
+}
+
+.navbar-menu .navbar-link::after {
+    background: var(--header-caramel);
+}
+
+.navbar-menu .navbar-link.active-link {
+    color: var(--header-caramel);
+}
+
+/* Pre-order button */
+
+.navbar-menu .navbar-cta {
+    background: var(--header-ivory);
+    color: var(--header-espresso);
+
+    border-color: var(--header-ivory);
+}
+
+.navbar-menu .navbar-cta:hover {
+    background: transparent;
+    color: var(--header-ivory);
+}
+
+/* Focus indicators */
+
+.navbar-menu a:focus-visible,
+.navbar-menu button:focus-visible {
+    outline-color: var(--header-caramel);
+}
+
+/* Mobile toggle */
+
+.navbar-menu .navbar-toggle {
+    border-color: var(--header-ivory);
+}
+
+.navbar-menu .navbar-toggle span {
+    background: var(--header-ivory);
+}
+
+/* ========================================
+   DARK MOBILE NAVIGATION
+======================================== */
 
 @media (max-width: 768px) {
-    .navbar-story .navbar-links.is-open {
+
+    .navbar-menu .navbar-links {
         background: #302219;
+
+        border-color: rgba(214, 174, 120, 0.3);
+
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
     }
-}
 
-body:has(.story-intro) .navbar {
-    color: #302219;
-}
-
-body:has(.story-intro) .navbar-brand,
-body:has(.story-intro) .navbar-link {
-    color: #302219;
-}
-
-body:has(.story-intro) .navbar-cta {
-    background: #302219;
-    color: #FFF9EF;
-    border-color: #302219;
-}
-
-body:has(.story-intro) .navbar-toggle span {
-    background: #302219;
 }

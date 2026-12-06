@@ -1,0 +1,82 @@
+/* ========================================
+   CERTIFIED BAGELLERS ILLUSTRATION
+======================================== */
+
+.certified-illustration {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #DCE8CB;
+}
+
+
+/* ========================================
+   ANIMATED CHARACTER ELEMENTS
+======================================== */
+
+.certified-female-head,
+.certified-female-body,
+.certified-male-head,
+.certified-male-body {
+
+    will-change: transform;
+}
+
+
+/* ========================================
+   ENVIRONMENT ANIMATIONS
+======================================== */
+
+.certified-sign,
+.certified-leaf {
+
+    will-change: transform;
+}
+
+.certified-sunlight {
+
+    will-change: opacity;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .certified-illustration {
+
+        width: 100%;
+
+        height: auto;
+
+        aspect-ratio: 16 / 9;
+    }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certified-female-head,
+    .certified-female-body,
+    .certified-male-head,
+    .certified-male-body,
+    .certified-sign,
+    .certified-leaf,
+    .certified-sunlight {
+
+        will-change: auto;
+    }
+}

@@ -1,9 +1,6 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import KitchenIllustration from './KitchenIllustration';
 
 import '../styles/StorySceneThree.css';
-
-const sceneImage =
-    `${import.meta.env.BASE_URL}images/story/scene-03.webp`;
 
 function StorySceneThree() {
 
@@ -21,18 +18,11 @@ function StorySceneThree() {
 
             <div className="scene-three-composition">
 
-                {/* MAIN IMAGE */}
+                {/* CENTRED ANIMATED ILLUSTRATION */}
 
                 <div className="scene-three-image-wrapper journey-image">
 
-                    <img
-                        className="scene-three-image"
-                        src={sceneImage}
-                        alt="The founder discovering that her homemade bagels have turned rock hard"
-                        loading="eager"
-                        decoding="async"
-                        onLoad={() => ScrollTrigger.refresh()}
-                    />
+                    <KitchenIllustration failedBatch />
 
                 </div>
 

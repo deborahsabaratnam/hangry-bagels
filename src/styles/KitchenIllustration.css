@@ -1,0 +1,54 @@
+/* ========================================
+   KITCHEN ILLUSTRATION
+======================================== */
+
+.kitchen-illustration {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   ANIMATED ELEMENTS
+======================================== */
+
+.kitchen-head,
+.kitchen-left-arm,
+.kitchen-right-arm,
+.kitchen-dough,
+.kitchen-eye,
+.kitchen-pupil,
+.kitchen-eyebrows,
+.kitchen-hanging-plant {
+    will-change: transform;
+}
+
+.kitchen-flour-particle {
+    will-change: transform, opacity;
+}
+
+.kitchen-night-star {
+    will-change: opacity;
+}
+
+/* ========================================
+   FAILED BATCH ANIMATED ELEMENTS
+======================================== */
+
+.failed-batch-head,
+.failed-batch-bagel-arm,
+.failed-batch-forehead-arm,
+.failed-batch-eyebrows,
+.failed-batch-eye,
+.failed-batch-pupil {
+    will-change: transform;
+}

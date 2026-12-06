@@ -490,3 +490,181 @@
         transform: none;
     }
 }
+
+/* ==================================
+   CINEMATIC STORY INTRO BACKGROUND
+================================== */
+
+.story-intro {
+    --story-paper: #F3E4CF;
+
+    background: var(--story-paper);
+}
+
+.story-intro-sticky {
+    background:
+        radial-gradient(ellipse at 65% 42%,
+            #FFF9EF 0%,
+            #F8EFDF 35%,
+            #F3E4CF 65%,
+            #E5C9A5 100%);
+}
+
+
+/* ==================================
+   SUBTLE PAPER GRAIN
+================================== */
+
+.story-intro-sticky::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.5'/%3E%3C/svg%3E");
+
+    background-size: 180px 180px;
+
+    opacity: 0.13;
+    mix-blend-mode: multiply;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* ==================================
+   DECORATIVE ORBIT LINES
+================================== */
+
+.story-intro-sticky::after {
+    content: "";
+
+    position: absolute;
+
+    width: 85vw;
+    aspect-ratio: 1;
+
+    top: 50%;
+    left: 65%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(134, 80, 47, 0.09);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(134, 80, 47, 0.025),
+        0 0 0 36px rgba(134, 80, 47, 0.06),
+        0 0 0 75px rgba(134, 80, 47, 0.025),
+        0 0 0 76px rgba(134, 80, 47, 0.045);
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* ==================================
+   HEADLINE CONTRAST
+================================== */
+
+.story-intro-second-line {
+    color: #AD7847;
+}
+
+.story-intro-description {
+    color: #594332;
+}
+
+.story-intro-bagel {
+    filter: drop-shadow(15px 25px 35px rgba(48, 34, 25, 0.18));
+}
+
+
+/* ==================================
+   MOBILE BACKGROUND
+================================== */
+
+@media (max-width: 768px) {
+
+    .story-intro-sticky {
+        background:
+            radial-gradient(ellipse at 50% 45%,
+                #FFF9EF 0%,
+                #F8EFDF 40%,
+                #F3E4CF 75%,
+                #E5C9A5 100%);
+    }
+
+    .story-intro-sticky::after {
+        width: 150vw;
+        left: 50%;
+    }
+
+}
+
+/* ==================================
+   UNIFIED INTRO AND FIRST SCENE
+================================== */
+
+.story-intro {
+    --story-paper: #F5E9D7;
+
+    background: var(--story-paper);
+}
+
+.story-intro-sticky {
+    background-color: var(--story-paper);
+
+    background-image:
+        radial-gradient(ellipse at 50% 43%,
+            rgba(255, 249, 239, 0.65) 0%,
+            rgba(255, 249, 239, 0.25) 40%,
+            transparent 70%),
+        radial-gradient(ellipse at 50% 50%,
+            transparent 45%,
+            rgba(48, 34, 25, 0.09) 100%);
+}
+
+/* Match the journey's decorative rings */
+
+.story-intro-sticky::after {
+    width: 90vw;
+    left: 50%;
+
+    border-color: rgba(48, 34, 25, 0.06);
+
+    box-shadow:
+        0 0 0 40px rgba(48, 34, 25, 0.018),
+        0 0 0 41px rgba(48, 34, 25, 0.04),
+        0 0 0 85px rgba(48, 34, 25, 0.015),
+        0 0 0 86px rgba(48, 34, 25, 0.035);
+}
+
+@media (max-width: 768px) {
+
+    .story-intro-sticky::after {
+        width: 160vw;
+    }
+
+}
+
+/* ==================================
+   USE SHARED STORY BACKGROUND
+================================== */
+
+.our-story .story-intro,
+.our-story .story-intro-sticky {
+    background: transparent;
+}
+
+
+/* Disable previous individual backgrounds */
+
+.our-story .story-intro-sticky::before,
+.our-story .story-intro-sticky::after {
+    content: none;
+    display: none;
+}

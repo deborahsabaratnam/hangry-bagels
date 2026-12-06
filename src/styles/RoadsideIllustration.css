@@ -1,0 +1,44 @@
+.roadside-illustration {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+.roadside-tree-canopy,
+.roadside-waiting-customer {
+    transform-box: fill-box;
+}
+
+.roadside-tree-canopy {
+    transform-origin: center top;
+}
+
+.roadside-waiting-customer {
+    transform-origin: center bottom;
+}
+
+/* Prevent CSS from conflicting with GSAP SVG origins */
+
+/*.roadside-eye,
+.roadside-sign,
+.roadside-tongs-arm,
+.roadside-isitha-head,
+.roadside-founder-head,
+.roadside-handover {
+    transform-box: view-box;
+}*/
+
+@media (max-width: 768px) {
+
+    .roadside-illustration {
+        width: 100%;
+        height: auto;
+    }
+}

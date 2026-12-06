@@ -1,0 +1,31 @@
+/* ==================================
+   STUDY ROOM ILLUSTRATION
+================================== */
+
+.study-room-illustration {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    user-select: none;
+    pointer-events: none;
+}
+
+.study-character,
+.study-eye,
+.study-pupil,
+.study-eyebrows,
+.study-hanging-plant,
+.study-steam {
+    will-change: transform;
+}
+
+.study-steam,
+.study-night-star {
+    will-change: opacity;
+}

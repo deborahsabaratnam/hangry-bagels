@@ -94,7 +94,7 @@
 .hero-left {
     position: absolute;
 
-    top: 13%;
+    top: max(19%, 145px);
     bottom: 9%;
     left: 5%;
 
@@ -115,7 +115,7 @@
 .hero-monkey {
     position: relative;
 
-    width: clamp(170px, 21vw, 300px);
+    width: clamp(155px, 19vw, 270px);
     height: auto;
 
     align-self: center;

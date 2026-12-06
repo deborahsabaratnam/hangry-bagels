@@ -1,4 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -80,6 +82,7 @@ function Home() {
                 },
                 '-=0.45'
             );
+
 
             /* ========================================
                SECTION 2 — SESAME TYPOGRAPHY REVEAL
@@ -181,6 +184,7 @@ function Home() {
                 0.65
             );
 
+
             /* ========================================
                SECTION 3 — POPPY TYPOGRAPHY REVEAL
             ======================================== */
@@ -265,6 +269,7 @@ function Home() {
                 );
 
             }
+
 
             /* ========================================
                SECTION 4 — FLAVOUR TYPOGRAPHY REVEAL
@@ -363,6 +368,7 @@ function Home() {
 
             }
 
+
             /* ========================================
                SECTION 5 — GRAND FINALE REVEAL
             ======================================== */
@@ -436,6 +442,7 @@ function Home() {
 
         });
 
+
         /* ========================================
            CLEANUP ALL GSAP ANIMATIONS
         ======================================== */
@@ -443,6 +450,7 @@ function Home() {
         return () => ctx.revert();
 
     }, []);
+
 
     return (
 
@@ -460,7 +468,9 @@ function Home() {
                 <div className="hero-left">
 
                     <div className="hero-monkey">
+
                         <MonkeyMascot />
+
                     </div>
 
                     <div className="hero-copy">
@@ -470,7 +480,9 @@ function Home() {
                             <span className="hero-line-mask">
 
                                 <span className="hero-headline-line">
+
                                     BIG FLAVOUR.
+
                                 </span>
 
                             </span>
@@ -478,7 +490,9 @@ function Home() {
                             <span className="hero-line-mask">
 
                                 <span className="hero-headline-line">
+
                                     SMALL BATCHES.
+
                                 </span>
 
                             </span>
@@ -486,12 +500,15 @@ function Home() {
                         </h1>
 
                         <p className="hero-supporting-text">
+
                             Baked in Colombo
+
                         </p>
 
                     </div>
 
                 </div>
+
 
                 {/* RIGHT SIDE — STATIC FRAME */}
 
@@ -512,6 +529,7 @@ function Home() {
 
             </section>
 
+
             {/* ========================================
                 SECTION 2 — SESAME
             ======================================== */}
@@ -526,16 +544,21 @@ function Home() {
                 <div className="sesame-section-label">
 
                     <span className="sesame-label-number">
+
                         01
+
                     </span>
 
                     <span className="sesame-label-divider" />
 
                     <span>
+
                         THE GOOD STUFF
+
                     </span>
 
                 </div>
+
 
                 {/* MAIN POSTER COMPOSITION */}
 
@@ -550,7 +573,9 @@ function Home() {
                             <span className="sesame-line-mask">
 
                                 <span className="sesame-headline-line">
+
                                     GOOD
+
                                 </span>
 
                             </span>
@@ -558,7 +583,9 @@ function Home() {
                             <span className="sesame-line-mask">
 
                                 <span className="sesame-headline-line">
+
                                     THINGS
+
                                 </span>
 
                             </span>
@@ -566,12 +593,15 @@ function Home() {
                             <span className="sesame-line-mask">
 
                                 <span className="sesame-headline-line">
+
                                     COME
+
                                 </span>
 
                             </span>
 
                         </span>
+
 
                         {/* RIGHT HEADLINE */}
 
@@ -580,7 +610,9 @@ function Home() {
                             <span className="sesame-line-mask">
 
                                 <span className="sesame-headline-line">
+
                                     FULL
+
                                 </span>
 
                             </span>
@@ -588,7 +620,9 @@ function Home() {
                             <span className="sesame-line-mask">
 
                                 <span className="sesame-headline-line">
+
                                     CIRCLE.
+
                                 </span>
 
                             </span>
@@ -597,14 +631,17 @@ function Home() {
 
                     </h2>
 
+
                     {/* SUPPORTING PHRASE */}
 
                     <p className="sesame-supporting-text">
 
                         Golden on the outside.
+
                         <br />
 
                         Chewy on the inside.
+
                         <br />
 
                         Never short on flavour.
@@ -613,21 +650,27 @@ function Home() {
 
                 </div>
 
+
                 {/* MINIMAL EDITORIAL FOOTER */}
 
                 <div className="sesame-footer">
 
                     <span>
+
                         HANGRY BAGELS
+
                     </span>
 
                     <span>
+
                         A HOLE LOT OF GOODNESS
+
                     </span>
 
                 </div>
 
             </section>
+
 
             {/* ========================================
                 SECTION 3 — POPPY
@@ -650,6 +693,7 @@ function Home() {
 
                 </div>
 
+
                 {/* OVERSIZED HEADLINE */}
 
                 <h2 className="poppy-headline">
@@ -657,7 +701,9 @@ function Home() {
                     <span className="poppy-line-mask">
 
                         <span className="poppy-headline-line">
+
                             NOT YOUR
+
                         </span>
 
                     </span>
@@ -665,7 +711,9 @@ function Home() {
                     <span className="poppy-line-mask">
 
                         <span className="poppy-headline-line">
+
                             AVERAGE
+
                         </span>
 
                     </span>
@@ -673,12 +721,15 @@ function Home() {
                     <span className="poppy-line-mask">
 
                         <span className="poppy-headline-line">
+
                             BAGEL .
+
                         </span>
 
                     </span>
 
                 </h2>
+
 
                 {/* SUPPORTING CONTENT */}
 
@@ -691,10 +742,11 @@ function Home() {
 
                     </p>
 
-                    {/* MENU CTA */}
 
-                    <a
-                        href="#menu"
+                    {/* MENU CTA — CONNECTED TO MENU PAGE */}
+
+                    <Link
+                        to="/menu"
                         className="poppy-cta"
                     >
 
@@ -718,11 +770,12 @@ function Home() {
 
                         </svg>
 
-                    </a>
+                    </Link>
 
                 </div>
 
             </section>
+
 
             {/* ========================================
                 SECTION 4 — GARLIC AND ONION
@@ -745,6 +798,7 @@ function Home() {
 
                 </div>
 
+
                 {/* MONUMENTAL TYPOGRAPHY */}
 
                 <h2 className="flavour-headline">
@@ -752,7 +806,9 @@ function Home() {
                     <span className="flavour-line-mask">
 
                         <span className="flavour-headline-line">
+
                             FLAVOUR.
+
                         </span>
 
                     </span>
@@ -760,7 +816,9 @@ function Home() {
                     <span className="flavour-line-mask">
 
                         <span className="flavour-headline-line">
+
                             WITHOUT
+
                         </span>
 
                     </span>
@@ -768,24 +826,30 @@ function Home() {
                     <span className="flavour-line-mask">
 
                         <span className="flavour-headline-line">
+
                             FILTERS.
+
                         </span>
 
                     </span>
 
                 </h2>
 
+
                 {/* SUPPORTING PHRASE */}
 
                 <p className="flavour-supporting-text">
 
                     A little crunch.
+
                     <br />
 
                     A little kick.
+
                     <br />
 
                     A whole lot of goodness
+
                     <br />
 
                     in every bite.
@@ -793,6 +857,7 @@ function Home() {
                 </p>
 
             </section>
+
 
             {/* ========================================
                 SECTION 5 — SALT AND LANDING
@@ -812,7 +877,9 @@ function Home() {
                         <span className="finale-line-mask">
 
                             <span className="finale-headline-line">
+
                                 STILL HUNGRY?
+
                             </span>
 
                         </span>
@@ -820,12 +887,15 @@ function Home() {
                         <span className="finale-line-mask">
 
                             <span className="finale-headline-line">
+
                                 OR JUST HANGRY?
+
                             </span>
 
                         </span>
 
                     </h2>
+
 
                     {/* SUPPORTING CONTENT */}
 
@@ -841,10 +911,11 @@ function Home() {
 
                         </p>
 
-                        {/* CTA */}
 
-                        <a
-                            href="#next-drop"
+                        {/* CTA — CONNECTED TO PRE-ORDER PAGE */}
+
+                        <Link
+                            to="/pre-order"
                             className="finale-cta"
                         >
 
@@ -868,13 +939,14 @@ function Home() {
 
                             </svg>
 
-                        </a>
+                        </Link>
 
                     </div>
 
                 </div>
 
             </section>
+
 
             {/* ========================================
                 CONTINUOUS BAGEL ANIMATION

@@ -13,6 +13,10 @@ import '../styles/StoryJourney.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// ==================================
+// STORY SCENE COMPONENTS
+// ==================================
+
 const storyScenes = [
     StorySceneOne,
     StorySceneTwo,
@@ -22,7 +26,20 @@ const storyScenes = [
     StorySceneSix,
 ];
 
-function StoryJourney() {
+// ==================================
+// STORY BACKGROUND COLOURS
+// ==================================
+
+const sceneBackgrounds = [
+    '#F5E9D7', // Scene 01 — Warm ivory
+    '#F2D9B5', // Scene 02 — Biscuit cream
+    '#DDB78F', // Scene 03 — Toasted caramel
+    '#EAD3B5', // Scene 04 — Warm almond
+    '#F5DFAC', // Scene 05 — Honey cream
+    '#F5D77C', // Scene 06 — Golden honey
+];
+
+function StoryJourney({ backgroundRef }) {
 
     const journeyRef = useRef(null);
     const stageRef = useRef(null);
@@ -38,6 +55,9 @@ function StoryJourney() {
                 const ctx = gsap.context(() => {
 
                     const stage = stageRef.current;
+                    const background = backgroundRef.current;
+
+                    if (!stage || !background) return;
 
                     const scenes = gsap.utils.toArray(
                         '.journey-scene',
@@ -45,6 +65,12 @@ function StoryJourney() {
                     );
 
                     if (!scenes.length) return;
+
+                    // Initialise the story background.
+
+                    gsap.set(background, {
+                        '--scene-background': sceneBackgrounds[0],
+                    });
 
                     const select = (selector) =>
                         stage.querySelector(selector);
@@ -374,6 +400,22 @@ function StoryJourney() {
 
                         const transitionStart =
                             timeline.duration();
+
+                        // Smooth background colour transition.
+
+                        // Smooth shared background colour transition.
+
+                        timeline.to(
+                            background,
+                            {
+                                '--scene-background': sceneBackgrounds[index],
+
+                                duration: 1.2,
+
+                                ease: 'power1.inOut',
+                            },
+                            transitionStart
+                        );
 
                         // Previous scene fades away.
 
@@ -1007,7 +1049,7 @@ function StoryJourney() {
 
         return () => media.revert();
 
-    }, []);
+    }, [backgroundRef]);
 
     return (
 

@@ -1,8 +1,6 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import CertifiedBagellersIllustration from './CertifiedBagellersIllustration';
 import '../styles/StorySceneSix.css';
 
-const sceneImage =
-    `${import.meta.env.BASE_URL}images/story/scene-06.webp`;
 
 const confettiColors = [
     '#F9D548',
@@ -48,18 +46,11 @@ function StorySceneSix() {
 
             <div className="scene-six-composition">
 
-                {/* MAIN IMAGE */}
+                {/* MAIN ANIMATED ILLUSTRATION */}
 
                 <div className="scene-six-image-wrapper journey-image">
 
-                    <img
-                        className="scene-six-image"
-                        src={sceneImage}
-                        alt="The Hangry Bagels couple proudly standing beside their roadside pop-up car"
-                        loading="eager"
-                        decoding="async"
-                        onLoad={() => ScrollTrigger.refresh()}
-                    />
+                    <CertifiedBagellersIllustration />
 
                 </div>
 

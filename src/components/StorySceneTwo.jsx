@@ -1,9 +1,6 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import KitchenIllustration from './KitchenIllustration';
 
 import '../styles/StorySceneTwo.css';
-
-const sceneImage =
-    `${import.meta.env.BASE_URL}images/story/scene-02.webp`;
 
 function StorySceneTwo() {
 
@@ -21,18 +18,11 @@ function StorySceneTwo() {
 
             <div className="scene-two-composition">
 
-                {/* CENTRED IMAGE */}
+                {/* CENTRED ANIMATED ILLUSTRATION */}
 
                 <div className="scene-two-image-wrapper journey-image">
 
-                    <img
-                        className="scene-two-image"
-                        src={sceneImage}
-                        alt="The founder experimenting with homemade bagels in her kitchen"
-                        loading="eager"
-                        decoding="async"
-                        onLoad={() => ScrollTrigger.refresh()}
-                    />
+                    <KitchenIllustration />
 
                 </div>
 
@@ -170,80 +160,37 @@ function StorySceneTwo() {
 
                 </div>
 
-                {/* DECORATIVE STAR ONE */}
+                {/* DECORATIVE STARS */}
 
-                <div
-                    className="scene-two-star star-one journey-reveal"
-                    aria-hidden="true"
-                >
+                {['star-one', 'star-two', 'star-three'].map(
+                    (star) => (
 
-                    <svg viewBox="0 0 60 60">
+                        <div
+                            key={star}
+                            className={`scene-two-star ${star} journey-reveal`}
+                            aria-hidden="true"
+                        >
 
-                        <path
-                            d="
-                                M30 0
-                                Q32 27 60 30
-                                Q32 33 30 60
-                                Q27 33 0 30
-                                Q27 27 30 0
-                                Z
-                            "
-                            fill="currentColor"
-                        />
+                            <svg viewBox="0 0 60 60">
 
-                    </svg>
+                                <path
+                                    d="
+                                        M30 0
+                                        Q32 27 60 30
+                                        Q32 33 30 60
+                                        Q27 33 0 30
+                                        Q27 27 30 0
+                                        Z
+                                    "
+                                    fill="currentColor"
+                                />
 
-                </div>
+                            </svg>
 
-                {/* DECORATIVE STAR TWO */}
+                        </div>
 
-                <div
-                    className="scene-two-star star-two journey-reveal"
-                    aria-hidden="true"
-                >
-
-                    <svg viewBox="0 0 60 60">
-
-                        <path
-                            d="
-                                M30 0
-                                Q32 27 60 30
-                                Q32 33 30 60
-                                Q27 33 0 30
-                                Q27 27 30 0
-                                Z
-                            "
-                            fill="currentColor"
-                        />
-
-                    </svg>
-
-                </div>
-
-                {/* DECORATIVE STAR THREE */}
-
-                <div
-                    className="scene-two-star star-three journey-reveal"
-                    aria-hidden="true"
-                >
-
-                    <svg viewBox="0 0 60 60">
-
-                        <path
-                            d="
-                                M30 0
-                                Q32 27 60 30
-                                Q32 33 30 60
-                                Q27 33 0 30
-                                Q27 27 30 0
-                                Z
-                            "
-                            fill="currentColor"
-                        />
-
-                    </svg>
-
-                </div>
+                    )
+                )}
 
             </div>
 

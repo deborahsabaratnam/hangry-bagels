@@ -2,93 +2,159 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import '../styles/Navbar.css';
 
+const INSTAGRAM_URL =
+    'https://www.instagram.com/thehangrybagels/';
+
+function ArrowIcon({ size = 17 }) {
+    return (
+        <svg
+            width={size}
+            height={size}
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+        >
+            <path
+                d="M6 18L18 6M7 6H18V17"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            />
+        </svg>
+    );
+}
+
 function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const location = useLocation();
 
-    const isStoryPage = location.pathname === '/our-story';
+    const isStoryPage =
+        location.pathname === '/our-story';
+
+    const isMenuPage =
+        location.pathname === '/menu';
+
+    const isPreOrderPage =
+        location.pathname === '/pre-order';
 
     const closeMenu = () => setMenuOpen(false);
 
+    const navbarClass = [
+        'navbar',
+        isStoryPage ? 'navbar-story' : '',
+        isMenuPage ? 'navbar-menu' : '',
+        isPreOrderPage ? 'navbar-preorder' : '',
+    ].filter(Boolean).join(' ');
+
     return (
-        <header
-            className={`navbar ${isStoryPage ? 'navbar-story' : ''
-                }`}
-        >
-            <Link
-                to="/"
-                className="navbar-brand"
-                aria-label="Hangry Bagels home"
-                onClick={closeMenu}
-            >
-                HANGRY BAGELS
-            </Link>
+        <header className="site-header">
 
-            <nav
-                id="main-navigation"
-                className={`navbar-links ${menuOpen ? 'is-open' : ''
-                    }`}
-                aria-label="Main navigation"
+            {/* NEXT DROP ANNOUNCEMENT BANNER */}
+
+            <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="announcement-banner"
+                aria-label="Find our next drop on Instagram"
             >
+                <span>
+                    GOOD THINGS ARE BAKING.
+                </span>
+
+                <span className="announcement-link">
+                    FIND OUR NEXT DROP
+                </span>
+            </a>
+
+            {/* MAIN NAVIGATION */}
+
+            <div className={navbarClass}>
+
                 <Link
-                    to="/#menu"
-                    className="navbar-link"
+                    to="/"
+                    className="navbar-brand"
+                    aria-label="Hangry Bagels home"
                     onClick={closeMenu}
                 >
-                    Menu
+                    HANGRY BAGELS
                 </Link>
 
-                <Link
-                    to="/our-story"
-                    className={`navbar-link ${isStoryPage ? 'active-link' : ''
+                <nav
+                    id="main-navigation"
+                    className={`navbar-links ${menuOpen ? 'is-open' : ''
                         }`}
-                    onClick={closeMenu}
+                    aria-label="Main navigation"
                 >
-                    Our Story
-                </Link>
 
-                <Link
-                    to="/#next-drop"
-                    className="navbar-cta"
-                    onClick={closeMenu}
-                >
-                    <span>Next Drop</span>
+                    {/* MENU */}
 
-                    <svg
-                        width="17"
-                        height="17"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
+                    <Link
+                        to="/menu"
+                        className={`navbar-link ${isMenuPage ? 'active-link' : ''
+                            }`}
+                        aria-current={
+                            isMenuPage ? 'page' : undefined
+                        }
+                        onClick={closeMenu}
                     >
-                        <path
-                            d="M6 18L18 6M7 6H18V17"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                </Link>
-            </nav>
+                        Menu
+                    </Link>
 
-            <button
-                type="button"
-                className={`navbar-toggle ${menuOpen ? 'is-active' : ''
-                    }`}
-                onClick={() =>
-                    setMenuOpen(previous => !previous)
-                }
-                aria-label={
-                    menuOpen ? 'Close menu' : 'Open menu'
-                }
-                aria-expanded={menuOpen}
-                aria-controls="main-navigation"
-            >
-                <span />
-                <span />
-            </button>
+                    {/* OUR STORY */}
+
+                    <Link
+                        to="/our-story"
+                        className={`navbar-link ${isStoryPage ? 'active-link' : ''
+                            }`}
+                        aria-current={
+                            isStoryPage ? 'page' : undefined
+                        }
+                        onClick={closeMenu}
+                    >
+                        Our Story
+                    </Link>
+
+                    {/* PRE-ORDER */}
+
+                    <Link
+                        to="/pre-order"
+                        className={`navbar-cta ${isPreOrderPage ? 'active-cta' : ''
+                            }`}
+                        aria-current={
+                            isPreOrderPage ? 'page' : undefined
+                        }
+                        onClick={closeMenu}
+                    >
+                        <span>Pre-order</span>
+                        <ArrowIcon />
+                    </Link>
+
+                </nav>
+
+                {/* MOBILE MENU TOGGLE */}
+
+                <button
+                    type="button"
+                    className={`navbar-toggle ${menuOpen ? 'is-active' : ''
+                        }`}
+                    onClick={() =>
+                        setMenuOpen(previous => !previous)
+                    }
+                    aria-label={
+                        menuOpen ? 'Close menu' : 'Open menu'
+                    }
+                    aria-expanded={menuOpen}
+                    aria-controls="main-navigation"
+                >
+                    <span />
+                    <span />
+                </button>
+
+            </div>
+
         </header>
     );
 }

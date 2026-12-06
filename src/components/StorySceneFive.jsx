@@ -1,8 +1,5 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ImprovementIllustration from './ImprovementIllustration';
 import '../styles/StorySceneFive.css';
-
-const sceneImage =
-    `${import.meta.env.BASE_URL}images/story/scene-05.webp`;
 
 const checklist = [
     'LISTEN.',
@@ -31,14 +28,7 @@ function StorySceneFive() {
 
                 <div className="scene-five-image-wrapper journey-image">
 
-                    <img
-                        className="scene-five-image"
-                        src={sceneImage}
-                        alt="The Hangry Bagels team continuously improving their bagel recipe"
-                        loading="eager"
-                        decoding="async"
-                        onLoad={() => ScrollTrigger.refresh()}
-                    />
+                    <ImprovementIllustration />
 
                 </div>
 

@@ -1,9 +1,6 @@
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import RoadsideIllustration from './RoadsideIllustration';
 
 import '../styles/StorySceneFour.css';
-
-const sceneImage =
-    `${import.meta.env.BASE_URL}images/story/scene-04.webp`;
 
 function StorySceneFour() {
 
@@ -14,27 +11,24 @@ function StorySceneFour() {
             {/* CHAPTER LABEL */}
 
             <p className="scene-four-label journey-reveal">
+
                 04 / 06 — THE FIRST DROP
+
             </p>
+
 
             {/* MAIN COMPOSITION */}
 
             <div className="scene-four-composition">
 
-                {/* MAIN IMAGE */}
+                {/* ANIMATED ROADSIDE ILLUSTRATION */}
 
                 <div className="scene-four-image-wrapper journey-image">
 
-                    <img
-                        className="scene-four-image"
-                        src={sceneImage}
-                        alt="The Hangry Bagels founders serving customers at their roadside pop-up"
-                        loading="eager"
-                        decoding="async"
-                        onLoad={() => ScrollTrigger.refresh()}
-                    />
+                    <RoadsideIllustration />
 
                 </div>
+
 
                 {/* FLOATING HEADLINE */}
 
@@ -56,6 +50,7 @@ function StorySceneFour() {
                     </span>
 
                 </h2>
+
 
                 {/* HAND-DRAWN ARROW */}
 
@@ -86,6 +81,7 @@ function StorySceneFour() {
                     </svg>
 
                 </div>
+
 
                 {/* SOLD OUT STAMP */}
 
@@ -134,12 +130,15 @@ function StorySceneFour() {
 
                         </svg>
 
+
                         {/* STAMP CONTENT */}
 
                         <div className="scene-four-stamp-content">
 
                             <span className="scene-four-stamp-brand">
+
                                 HANGRY BAGELS
+
                             </span>
 
                             <strong className="scene-four-stamp-title">
@@ -151,7 +150,9 @@ function StorySceneFour() {
                             </strong>
 
                             <span className="scene-four-stamp-caption">
+
                                 IN HOURS
+
                             </span>
 
                         </div>
@@ -159,6 +160,7 @@ function StorySceneFour() {
                     </div>
 
                 </div>
+
 
                 {/* CELEBRATORY STARS */}
 
@@ -172,16 +174,18 @@ function StorySceneFour() {
 
                     <div
                         key={star}
-                        className={
-                            `scene-four-star ${star} journey-reveal`
-                        }
+                        className={`scene-four-star ${star} journey-reveal`}
                         aria-hidden="true"
                     >
 
                         <svg viewBox="0 0 60 60">
 
                             <path
-                                d="M30 0 Q32 27 60 30 Q32 33 30 60 Q27 33 0 30 Q27 27 30 0Z"
+                                d="M30 0
+                                   Q32 27 60 30
+                                   Q32 33 30 60
+                                   Q27 33 0 30
+                                   Q27 27 30 0Z"
                                 fill="currentColor"
                             />
 
@@ -192,6 +196,7 @@ function StorySceneFour() {
                 ))}
 
             </div>
+
 
             {/* SUPPORTING DESCRIPTION */}
 
@@ -204,6 +209,7 @@ function StorySceneFour() {
                 The response? Beyond expectations.
 
             </p>
+
 
             {/* CHAPTER PROGRESS */}
 

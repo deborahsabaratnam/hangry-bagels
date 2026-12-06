@@ -1,0 +1,494 @@
+/* ========================================
+   FOOTER VARIABLES
+======================================== */
+
+.hangry-footer {
+    --footer-espresso: #302219;
+    --footer-ivory: #FFF9EF;
+    --footer-caramel: #D6AE78;
+    --footer-muted: #D9C8B5;
+    --footer-border: rgba(214, 174, 120, 0.22);
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 75px 5% 25px;
+
+    background: var(--footer-espresso);
+    color: var(--footer-ivory);
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+
+    isolation: isolate;
+    overflow: hidden;
+
+    z-index: 40;
+}
+
+.hangry-footer *,
+.hangry-footer *::before,
+.hangry-footer *::after {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   SUBTLE GRAIN TEXTURE
+======================================== */
+
+.hangry-footer::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+
+    background-size: 180px 180px;
+
+    opacity: 0.045;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* ========================================
+   INNER CONTAINER
+======================================== */
+
+.hangry-footer-inner {
+    width: 100%;
+    max-width: 1800px;
+
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   UPPER FOOTER LAYOUT
+======================================== */
+
+.hangry-footer-top {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: clamp(35px, 6vw, 100px);
+
+    padding-bottom: 65px;
+}
+
+
+/* ========================================
+   BRAND INTRODUCTION
+======================================== */
+
+.hangry-footer-intro {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+}
+
+.hangry-footer-eyebrow {
+    display: block;
+
+    margin-bottom: 16px;
+
+    color: var(--footer-caramel);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.22em;
+}
+
+.hangry-footer-headline {
+    margin: 0;
+
+    font-family: 'Lilita One', sans-serif;
+
+    font-size: clamp(42px, 5vw, 85px);
+    font-weight: 400;
+
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+
+    color: var(--footer-ivory);
+}
+
+.hangry-footer-description {
+    margin: 20px 0 0;
+
+    color: var(--footer-muted);
+
+    font-size: 15px;
+    font-weight: 500;
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   FOOTER CTA
+======================================== */
+
+.hangry-footer-cta {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 35px;
+
+    margin-top: 28px;
+    padding: 15px 24px;
+
+    background: transparent;
+    color: var(--footer-ivory);
+
+    border: 1px solid var(--footer-caramel);
+    border-radius: 100px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.hangry-footer-cta svg {
+    flex-shrink: 0;
+
+    color: var(--footer-caramel);
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+.hangry-footer-cta:hover {
+    background: var(--footer-caramel);
+    color: var(--footer-espresso);
+}
+
+.hangry-footer-cta:hover svg {
+    color: var(--footer-espresso);
+
+    transform: translate(3px, -3px);
+}
+
+
+/* ========================================
+   NAVIGATION AND CONTACT
+======================================== */
+
+.hangry-footer-navigation,
+.hangry-footer-contact {
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 17px;
+
+    padding-top: 10px;
+}
+
+.hangry-footer-navigation h3,
+.hangry-footer-contact h3 {
+    margin: 0 0 8px;
+
+    color: var(--footer-caramel);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.2em;
+}
+
+.hangry-footer-navigation a,
+.hangry-footer-contact a {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--footer-ivory);
+
+    font-size: 15px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.hangry-footer-navigation a:hover,
+.hangry-footer-contact a:hover {
+    color: var(--footer-caramel);
+
+    transform: translateX(4px);
+}
+
+.hangry-footer-contact a svg {
+    color: var(--footer-caramel);
+
+    transition: transform 0.25s ease;
+}
+
+.hangry-footer-contact a:hover svg {
+    transform: translate(2px, -2px);
+}
+
+.hangry-footer-location {
+    color: var(--footer-muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.hangry-footer-contact .hangry-footer-next-drop {
+    margin-top: 10px;
+
+    color: var(--footer-caramel);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   OVERSIZED BRAND WORDMARK
+======================================== */
+
+.hangry-footer-brand {
+    width: 100%;
+
+    padding: 35px 0 28px;
+
+    border-top: 1px solid var(--footer-border);
+    border-bottom: 1px solid var(--footer-border);
+
+    text-align: center;
+}
+
+.hangry-footer-brand a {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+
+    color: var(--footer-ivory);
+
+    font-family: 'Lilita One', sans-serif;
+
+    font-size: clamp(48px, 12.1vw, 235px);
+    font-weight: 400;
+
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+
+    white-space: nowrap;
+
+    text-decoration: none;
+
+    transition: color 0.35s ease;
+}
+
+.hangry-footer-brand a:hover {
+    color: var(--footer-caramel);
+}
+
+
+/* ========================================
+   BOTTOM FOOTER
+======================================== */
+
+.hangry-footer-bottom {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding-top: 25px;
+}
+
+.hangry-footer-bottom p {
+    margin: 0;
+
+    color: var(--footer-muted);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.6;
+}
+
+.hangry-footer-credit strong {
+    color: var(--footer-ivory);
+
+    font-weight: 700;
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.hangry-footer a:focus-visible {
+    outline: 2px solid var(--footer-caramel);
+
+    outline-offset: 6px;
+
+    border-radius: 3px;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .hangry-footer {
+        padding-top: 60px;
+    }
+
+    .hangry-footer-top {
+        grid-template-columns:
+            minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1fr);
+
+        gap: 30px;
+
+        padding-bottom: 50px;
+    }
+
+    .hangry-footer-headline {
+        font-size: clamp(38px, 5.5vw, 65px);
+    }
+
+    .hangry-footer-brand a {
+        font-size: 12vw;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .hangry-footer {
+        padding: 50px 6% 25px;
+    }
+
+    .hangry-footer-top {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: 40px 20px;
+
+        padding-bottom: 40px;
+    }
+
+    .hangry-footer-intro {
+        grid-column: 1 / -1;
+    }
+
+    .hangry-footer-headline {
+        font-size: clamp(48px, 10vw, 75px);
+    }
+
+    .hangry-footer-description {
+        font-size: 14px;
+    }
+
+    .hangry-footer-cta {
+        margin-top: 22px;
+
+        padding: 13px 20px;
+    }
+
+    .hangry-footer-navigation,
+    .hangry-footer-contact {
+        gap: 15px;
+
+        padding-top: 0;
+    }
+
+    .hangry-footer-navigation a,
+    .hangry-footer-contact a {
+        font-size: 14px;
+    }
+
+    .hangry-footer-brand {
+        padding: 25px 0;
+    }
+
+    .hangry-footer-brand a {
+        font-size: 11.8vw;
+    }
+
+    .hangry-footer-bottom {
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 8px;
+
+        text-align: center;
+    }
+
+    .hangry-footer-bottom p {
+        font-size: 10px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hangry-footer *,
+    .hangry-footer *::before,
+    .hangry-footer *::after {
+        transition: none;
+    }
+
+    .hangry-footer a:hover,
+    .hangry-footer a:hover svg {
+        transform: none;
+    }
+
+}

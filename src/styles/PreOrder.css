@@ -1,0 +1,814 @@
+/* ========================================
+   PAGE VARIABLES
+======================================== */
+
+.preorder-page {
+    --order-ivory: #FFF9EF;
+    --order-espresso: #302219;
+    --order-caramel: #D6AE78;
+    --order-mint: #D2E7D6;
+    --order-muted: #765B48;
+    --order-border: rgba(48, 34, 25, 0.15);
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100svh;
+
+    padding: 175px 5% 80px;
+
+    background: var(--order-ivory);
+    color: var(--order-espresso);
+
+    font-family: 'Bricolage Grotesque', sans-serif;
+
+    box-sizing: border-box;
+}
+
+.preorder-page * {
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   FULL-SCREEN VIDEO BACKGROUND
+======================================== */
+
+.preorder-visual {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    max-width: none;
+
+    height: 100vh;
+    height: 100svh;
+
+    margin: 0;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   BACKGROUND VIDEO
+======================================== */
+
+.preorder-video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 45%;
+
+    opacity: 1;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   WARM IVORY VIDEO OVERLAY
+======================================== */
+
+.preorder-visual::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(to right,
+            rgba(255, 249, 239, 0.88) 0%,
+            rgba(255, 249, 239, 0.70) 30%,
+            rgba(255, 249, 239, 0.40) 60%,
+            rgba(255, 249, 239, 0.25) 100%);
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   TWO COLUMN LAYOUT
+======================================== */
+
+.preorder-layout {
+    position: relative;
+
+    z-index: 1;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: clamp(40px, 7vw, 120px);
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   LEFT SIDE — INTRODUCTION
+======================================== */
+
+.preorder-intro {
+    position: sticky;
+
+    top: 40px;
+
+    display: flex;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    min-width: 0;
+
+    min-height: calc(100svh - 215px);
+}
+
+
+/* ========================================
+   INTRODUCTION EYEBROW
+======================================== */
+
+.preorder-eyebrow {
+    display: block;
+
+    margin-bottom: 18px;
+
+    color: #86502F;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.22em;
+}
+
+
+/* ========================================
+   MAIN HEADLINE
+======================================== */
+
+.preorder-headline {
+    margin: 0;
+
+    font-family: 'Lilita One', sans-serif;
+
+    font-size: clamp(55px, 7.8vw, 130px);
+    font-weight: 400;
+
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+
+    color: var(--order-espresso);
+}
+
+
+/* ========================================
+   INTRODUCTION DESCRIPTION
+======================================== */
+
+.preorder-description {
+    max-width: 390px;
+
+    margin: 24px 0 0;
+
+    color: var(--order-muted);
+
+    font-size: clamp(15px, 1.4vw, 20px);
+    font-weight: 500;
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   RIGHT SIDE — ORDER FORM
+======================================== */
+
+.preorder-form {
+    position: relative;
+
+    min-width: 0;
+
+    padding: clamp(24px, 3vw, 48px);
+
+    background: rgba(255, 252, 246, 0.97);
+
+    border: 1px solid rgba(255, 249, 239, 0.7);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 70px rgba(48, 34, 25, 0.12),
+        0 5px 15px rgba(48, 34, 25, 0.06);
+}
+
+
+/* ========================================
+   FORM HEADING
+======================================== */
+
+.preorder-form-heading {
+    margin-bottom: 30px;
+}
+
+.preorder-step {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #86502F;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.2em;
+}
+
+.preorder-form-heading h2 {
+    margin: 0;
+
+    font-size: clamp(25px, 2.8vw, 40px);
+    font-weight: 800;
+
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+
+.preorder-form-heading p {
+    margin: 10px 0 0;
+
+    color: var(--order-muted);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   PRODUCT CATEGORIES
+======================================== */
+
+.preorder-products {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 28px;
+}
+
+.preorder-category h3 {
+    margin: 0 0 8px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--order-caramel);
+
+    color: #86502F;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.12em;
+}
+
+
+/* ========================================
+   INDIVIDUAL PRODUCTS
+======================================== */
+
+.preorder-product {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    min-height: 68px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--order-border);
+}
+
+.preorder-product:last-child {
+    border-bottom: none;
+}
+
+.preorder-product-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.preorder-product-name {
+    font-size: 15px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.preorder-product-price {
+    color: var(--order-muted);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* ========================================
+   QUANTITY CONTROL
+======================================== */
+
+.preorder-quantity {
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 10px;
+}
+
+.preorder-quantity button {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    background: transparent;
+    color: var(--order-espresso);
+
+    border: 1px solid var(--order-border);
+
+    border-radius: 50%;
+
+    font-family: inherit;
+
+    font-size: 20px;
+    font-weight: 500;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.preorder-quantity button:hover:not(:disabled) {
+    background: var(--order-espresso);
+    color: var(--order-ivory);
+
+    border-color: var(--order-espresso);
+}
+
+.preorder-quantity button:disabled {
+    opacity: 0.3;
+
+    cursor: not-allowed;
+}
+
+.preorder-quantity span {
+    min-width: 24px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   CUSTOMER DETAILS
+======================================== */
+
+.preorder-details-heading {
+    margin-top: 45px;
+
+    padding-top: 35px;
+
+    border-top: 1px solid var(--order-border);
+}
+
+.preorder-fields {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+.preorder-field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.preorder-field label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.preorder-field label span {
+    color: var(--order-muted);
+
+    font-weight: 400;
+}
+
+
+/* ========================================
+   FORM INPUTS
+======================================== */
+
+.preorder-field input,
+.preorder-field textarea {
+    width: 100%;
+
+    padding: 15px 16px;
+
+    background: var(--order-ivory);
+    color: var(--order-espresso);
+
+    border: 1px solid var(--order-border);
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.preorder-field input:focus,
+.preorder-field textarea:focus {
+    border-color: #86502F;
+
+    box-shadow:
+        0 0 0 3px rgba(134, 80, 47, 0.08);
+}
+
+.preorder-field input::placeholder,
+.preorder-field textarea::placeholder {
+    color: #94765E;
+}
+
+.preorder-field textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+.preorder-field input[type='date'] {
+    color-scheme: light;
+}
+
+
+/* ========================================
+   ORDER SUMMARY
+======================================== */
+
+.preorder-summary {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin-top: 32px;
+
+    padding: 24px;
+
+    background: var(--order-mint);
+
+    border-radius: 14px;
+}
+
+.preorder-summary-row {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.preorder-summary-row strong {
+    font-weight: 800;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.preorder-total {
+    padding-top: 18px;
+
+    border-top:
+        1px solid rgba(48, 34, 25, 0.18);
+}
+
+.preorder-total strong {
+    font-size: clamp(22px, 2.3vw, 32px);
+
+    letter-spacing: -0.045em;
+}
+
+
+/* ========================================
+   SUBMIT BUTTON
+======================================== */
+
+.preorder-submit {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 19px 25px;
+
+    background: var(--order-espresso);
+    color: var(--order-ivory);
+
+    border: 1px solid var(--order-espresso);
+
+    border-radius: 100px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.preorder-submit svg {
+    flex-shrink: 0;
+
+    transition: transform 0.3s ease;
+}
+
+.preorder-submit:hover {
+    background: transparent;
+
+    color: var(--order-espresso);
+}
+
+.preorder-submit:hover svg {
+    transform: translate(3px, -3px);
+}
+
+.preorder-submit:focus-visible,
+.preorder-quantity button:focus-visible {
+    outline: 2px solid #86502F;
+
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   DISCLAIMER AND VALIDATION
+======================================== */
+
+.preorder-disclaimer {
+    margin: 16px auto 0;
+
+    max-width: 350px;
+
+    color: var(--order-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+.preorder-error {
+    margin: 15px 0 0;
+
+    color: #A6372B;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   TEMPORARY DEMO PREVIEW
+======================================== */
+
+.preorder-preview {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: var(--order-ivory);
+
+    border: 1px dashed var(--order-caramel);
+
+    border-radius: 12px;
+}
+
+.preorder-preview h3 {
+    margin: 0 0 10px;
+
+    font-size: 16px;
+}
+
+.preorder-preview p {
+    color: var(--order-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.preorder-preview pre {
+    margin: 18px 0 0;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   TABLET LAYOUT
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .preorder-layout {
+        gap: 35px;
+    }
+
+    .preorder-headline {
+        font-size: clamp(48px, 7.5vw, 90px);
+    }
+
+    .preorder-form {
+        padding: 25px;
+    }
+
+    .preorder-product-name {
+        font-size: 14px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE LAYOUT
+======================================== */
+
+@media (max-width: 768px) {
+
+    .preorder-page {
+        padding: 145px 6% 50px;
+    }
+
+    .preorder-layout {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+
+    /* Video background */
+
+    .preorder-video {
+        object-position: center center;
+    }
+
+    .preorder-visual::after {
+        background: rgba(255, 249, 239, 0.78);
+    }
+
+
+    /* Introduction */
+
+    .preorder-intro {
+        position: relative;
+
+        top: auto;
+
+        min-height: 420px;
+
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .preorder-headline {
+        font-size: clamp(48px, 12vw, 85px);
+    }
+
+    .preorder-description {
+        margin-top: 18px;
+
+        font-size: 15px;
+    }
+
+    .preorder-brand-note {
+        align-self: center;
+
+        margin-top: auto;
+
+        text-align: center;
+    }
+
+
+    /* Order form */
+
+    .preorder-form {
+        padding: 22px;
+
+        background: #FFFCF6;
+
+        border-radius: 18px;
+    }
+
+    .preorder-quantity {
+        gap: 6px;
+    }
+
+    .preorder-summary {
+        padding: 18px;
+    }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .preorder-page *,
+    .preorder-page *::after {
+        transition: none;
+    }
+
+    .preorder-visual {
+        display: none;
+    }
+
+}

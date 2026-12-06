@@ -444,3 +444,168 @@
         min-height: 100svh;
     }
 }
+
+/* ==================================
+   DYNAMIC STORY BACKGROUND
+================================== */
+
+.story-journey {
+    --journey-background: #F5E9D7;
+
+    background: var(--journey-background);
+}
+
+.story-journey-stage {
+    --scene-background: #F5E9D7;
+
+    background-color: var(--scene-background);
+
+    background-image:
+        radial-gradient(ellipse at 50% 43%,
+            rgba(255, 249, 239, 0.65) 0%,
+            rgba(255, 249, 239, 0.25) 40%,
+            transparent 70%),
+        radial-gradient(ellipse at 50% 50%,
+            transparent 45%,
+            rgba(48, 34, 25, 0.09) 100%);
+}
+
+
+/* ==================================
+   SHARED PAPER TEXTURE
+================================== */
+
+.story-journey-stage::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.5'/%3E%3C/svg%3E");
+
+    background-size: 180px 180px;
+
+    opacity: 0.13;
+    mix-blend-mode: multiply;
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* ==================================
+   DECORATIVE BACKGROUND RINGS
+================================== */
+
+.story-journey-stage::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90vw;
+    aspect-ratio: 1;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid rgba(48, 34, 25, 0.06);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 40px rgba(48, 34, 25, 0.018),
+        0 0 0 41px rgba(48, 34, 25, 0.04),
+        0 0 0 85px rgba(48, 34, 25, 0.015),
+        0 0 0 86px rgba(48, 34, 25, 0.035);
+
+    z-index: 0;
+
+    pointer-events: none;
+}
+
+
+/* ==================================
+   CINEMATIC IMAGE DEPTH
+================================== */
+
+.story-journey .journey-image {
+    box-shadow:
+        0 25px 65px rgba(48, 34, 25, 0.15),
+        0 6px 15px rgba(48, 34, 25, 0.07);
+}
+
+
+/* ==================================
+   MOBILE BACKGROUND
+================================== */
+
+@media (max-width: 768px) {
+
+    .story-journey-stage::after {
+        width: 160vw;
+    }
+
+    .story-journey .journey-image {
+        box-shadow:
+            0 15px 35px rgba(48, 34, 25, 0.12);
+    }
+
+}
+
+
+/* ==================================
+   REDUCED MOTION BACKGROUNDS
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .story-journey-stage::before,
+    .story-journey-stage::after {
+        display: none;
+    }
+
+    .journey-scene:nth-child(1) {
+        background: #F5E9D7;
+    }
+
+    .journey-scene:nth-child(2) {
+        background: #F2D9B5;
+    }
+
+    .journey-scene:nth-child(3) {
+        background: #DDB78F;
+    }
+
+    .journey-scene:nth-child(4) {
+        background: #EAD3B5;
+    }
+
+    .journey-scene:nth-child(5) {
+        background: #F5DFAC;
+    }
+
+    .journey-scene:nth-child(6) {
+        background: #F5D77C;
+    }
+
+}
+
+/* ==================================
+   USE SHARED STORY BACKGROUND
+================================== */
+
+.our-story .story-journey,
+.our-story .story-journey-stage {
+    background: transparent;
+}
+
+
+/* Disable previous individual backgrounds */
+
+.our-story .story-journey-stage::before,
+.our-story .story-journey-stage::after {
+    content: none;
+    display: none;
+}
