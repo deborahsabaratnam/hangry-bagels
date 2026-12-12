@@ -137,7 +137,7 @@ function StorySceneFour() {
 
                             <span className="scene-four-stamp-brand">
 
-                                HANGRY BAGELS
+                                BAGELS & Co
 
                             </span>
 
@@ -217,7 +217,7 @@ function StorySceneFour() {
 
                 <div className="scene-four-progress-labels">
 
-                    <span>THE HANGRY JOURNEY</span>
+                    <span>THE BAGEL JOURNEY</span>
 
                     <span>04 / 06</span>
 

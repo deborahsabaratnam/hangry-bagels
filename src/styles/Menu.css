@@ -9,11 +9,20 @@
     --menu-mint: #D2E7D6;
     --menu-gold: #F9D548;
 
+    --menu-dark: #21160F;
+    --menu-surface: #302219;
+    --menu-glow: #523624;
+    --menu-muted: #D9C8B5;
+
     width: 100%;
     min-height: 100svh;
 
-    background: var(--menu-ivory);
-    color: var(--menu-espresso);
+    background: radial-gradient(ellipse at 50% 85%,
+            var(--menu-glow) 0%,
+            var(--menu-surface) 45%,
+            var(--menu-dark) 100%);
+
+    color: var(--menu-ivory);
 
     font-family: 'Bricolage Grotesque', sans-serif;
 
@@ -65,7 +74,7 @@
     font-weight: 700;
     letter-spacing: 0.24em;
 
-    color: #86502F;
+    color: var(--menu-caramel);
 }
 
 .bagel-collection-heading h1 {
@@ -77,7 +86,7 @@
     line-height: 0.95;
     letter-spacing: -0.025em;
 
-    color: var(--menu-espresso);
+    color: var(--menu-ivory);
 }
 
 /* ========================================
@@ -123,7 +132,7 @@
 
     inset: 0;
 
-    border: 1px dashed rgba(134, 80, 47, 0.3);
+    border: 1px dashed rgba(214, 174, 120, 0.35);
     border-bottom: 0;
 
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
@@ -149,8 +158,8 @@
     min-height: 38px;
     padding: 10px 18px;
 
-    background: var(--menu-ivory);
-    color: #94765E;
+    background: var(--menu-surface);
+    color: var(--menu-muted);
 
     border: 1px solid transparent;
     border-radius: 100px;
@@ -176,17 +185,17 @@
 }
 
 .bagel-radial-label:hover {
-    color: var(--menu-espresso);
+    color: var(--menu-ivory);
     border-color: var(--menu-caramel);
 }
 
 .bagel-radial-label.is-active {
     padding-inline: 28px;
 
-    background: var(--menu-espresso);
-    color: var(--menu-ivory);
+    background: var(--menu-caramel);
+    color: var(--menu-dark);
 
-    border-color: var(--menu-espresso);
+    border-color: var(--menu-caramel);
 
     z-index: 2;
 }
@@ -198,12 +207,12 @@
 .bagel-product-info {
     position: absolute;
 
-    top: 75px;
+    top: 48px;
     left: 50%;
 
     transform: translateX(-50%);
 
-    width: min(85%, 520px);
+    width: min(85%, 620px);
 
     text-align: center;
 
@@ -215,7 +224,7 @@
 .bagel-product-category {
     display: block;
 
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 
     font-size: 10px;
     font-weight: 700;
@@ -223,36 +232,40 @@
 
     text-transform: uppercase;
 
-    color: #86502F;
+    color: var(--menu-caramel);
 }
 
 .bagel-product-info h2 {
     margin: 0;
 
-    font-size: clamp(30px, 3.5vw, 56px);
+    font-size: clamp(28px, 3.2vw, 50px);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: -0.05em;
+
+    color: var(--menu-ivory);
 }
 
 .bagel-product-info p {
-    max-width: 340px;
+    max-width: 480px;
 
-    margin: 14px auto 18px;
+    margin: 10px auto 12px;
 
     font-size: clamp(13px, 1.1vw, 16px);
     font-weight: 500;
-    line-height: 1.6;
+    line-height: 1.4;
 
-    color: #765B48;
+    color: var(--menu-muted);
 }
 
 .bagel-product-price {
     display: inline-block;
 
-    font-size: clamp(20px, 2vw, 28px);
+    font-size: clamp(20px, 1.8vw, 26px);
     font-weight: 800;
     letter-spacing: -0.035em;
+
+    color: var(--menu-caramel);
 }
 
 /* ========================================
@@ -296,6 +309,8 @@
     -webkit-user-drag: none;
 
     will-change: transform, opacity;
+
+    filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.25));
 }
 
 /* ========================================
@@ -366,6 +381,8 @@
     transform: rotate(var(--ingredient-rotation));
 
     -webkit-user-drag: none;
+
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.2));
 }
 
 .ingredient-layer.is-active .floating-ingredient img {
@@ -373,7 +390,9 @@
         ingredient-float var(--float-duration) ease-in-out var(--float-delay) infinite;
 }
 
-/* Ingredient entrance */
+/* ========================================
+   INGREDIENT ENTRANCE
+======================================== */
 
 @keyframes ingredient-enter {
 
@@ -390,10 +409,11 @@
         transform:
             translate(-50%, -50%) translateX(0) scale(1);
     }
-
 }
 
-/* Continuous floating */
+/* ========================================
+   CONTINUOUS FLOATING
+======================================== */
 
 @keyframes ingredient-float {
 
@@ -407,7 +427,82 @@
         transform:
             translateY(-18px) rotate(calc(var(--ingredient-rotation) + 12deg));
     }
+}
 
+/* ========================================
+   FLOATING SEEDS
+======================================== */
+
+.floating-ingredient.floating-seed {
+    width: var(--ingredient-size);
+}
+
+.ingredient-layer.is-active .floating-seed img {
+    animation-name: seed-float;
+}
+
+@keyframes seed-float {
+
+    0%,
+    100% {
+        transform:
+            translate(0, 0) rotate(var(--ingredient-rotation));
+    }
+
+    25% {
+        transform:
+            translate(7px, -10px) rotate(calc(var(--ingredient-rotation) + 12deg));
+    }
+
+    50% {
+        transform:
+            translate(-5px, -20px) rotate(calc(var(--ingredient-rotation) + 24deg));
+    }
+
+    75% {
+        transform:
+            translate(-9px, -7px) rotate(calc(var(--ingredient-rotation) + 10deg));
+    }
+}
+
+/* ========================================
+   SPECIALITY INGREDIENTS
+======================================== */
+
+.floating-ingredient.floating-speciality {
+    width: var(--ingredient-size);
+}
+
+.ingredient-layer.is-active .floating-speciality img {
+    animation-name: speciality-float;
+}
+
+@keyframes speciality-float {
+
+    0%,
+    100% {
+        transform:
+            translate(0, 0) rotate(var(--ingredient-rotation));
+    }
+
+    25% {
+        transform:
+            translate(5px, -7px) rotate(calc(var(--ingredient-rotation) + 8deg));
+    }
+
+    50% {
+        transform:
+            translate(-4px, -14px) rotate(calc(var(--ingredient-rotation) + 15deg));
+    }
+
+    75% {
+        transform:
+            translate(-6px, -5px) rotate(calc(var(--ingredient-rotation) + 5deg));
+    }
+}
+
+.floating-speciality img {
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.18));
 }
 
 /* ========================================
@@ -438,10 +533,10 @@
 
     padding: 0;
 
-    background: var(--menu-ivory);
-    color: var(--menu-espresso);
+    background: rgba(255, 249, 239, 0.06);
+    color: var(--menu-ivory);
 
-    border: 1px solid var(--menu-espresso);
+    border: 1px solid rgba(214, 174, 120, 0.5);
     border-radius: 50%;
 
     cursor: pointer;
@@ -467,8 +562,9 @@
 }
 
 .bagel-arrow:hover {
-    background: var(--menu-espresso);
-    color: var(--menu-ivory);
+    background: var(--menu-caramel);
+    color: var(--menu-dark);
+    border-color: var(--menu-caramel);
 
     transform: scale(1.08);
 }
@@ -497,9 +593,10 @@
 
     padding: 10px 16px;
 
-    background: var(--menu-ivory);
+    background: var(--menu-dark);
+    color: var(--menu-ivory);
 
-    border: 1px solid rgba(48, 34, 25, 0.12);
+    border: 1px solid rgba(214, 174, 120, 0.3);
     border-radius: 100px;
 
     pointer-events: auto;
@@ -510,10 +607,12 @@
     font-weight: 800;
 
     white-space: nowrap;
+
+    color: var(--menu-ivory);
 }
 
 .bagel-slide-number span {
-    color: #A38B73;
+    color: var(--menu-muted);
 }
 
 .bagel-pagination-dots {
@@ -548,7 +647,7 @@
     width: 6px;
     height: 6px;
 
-    background: #D6C4B0;
+    background: rgba(214, 174, 120, 0.45);
 
     border-radius: 100px;
 
@@ -560,7 +659,7 @@
 .bagel-pagination-dot.is-active::before {
     width: 18px;
 
-    background: var(--menu-espresso);
+    background: var(--menu-caramel);
 }
 
 .bagel-play-button {
@@ -574,7 +673,7 @@
     padding: 4px;
 
     background: transparent;
-    color: var(--menu-espresso);
+    color: var(--menu-ivory);
 
     border: 0;
     border-radius: 50%;
@@ -584,6 +683,7 @@
 
 .bagel-play-button:hover {
     background: var(--menu-caramel);
+    color: var(--menu-dark);
 }
 
 .bagel-play-button svg {
@@ -596,7 +696,7 @@
 ======================================== */
 
 .menu-page button:focus-visible {
-    outline: 2px solid #86502F;
+    outline: 2px solid var(--menu-caramel);
     outline-offset: 5px;
 }
 
@@ -645,130 +745,9 @@
                 var(--ingredient-size));
     }
 
-}
-
-/* ========================================
-   MOBILE
-======================================== */
-
-@media (max-width: 768px) {
-
-    .bagel-collection {
-        padding-top: 105px;
-        min-height: 640px;
+    .floating-ingredient.floating-speciality {
+        width: calc(var(--ingredient-size) * 0.85);
     }
-
-    .bagel-collection-heading h1 {
-        max-width: 500px;
-
-        margin: 0 auto;
-
-        font-size: clamp(36px, 8.5vw, 60px);
-        line-height: 1;
-    }
-
-    .bagel-collection-eyebrow {
-        font-size: 9px;
-        letter-spacing: 0.18em;
-    }
-
-    .bagel-collection-stage {
-        margin-top: 30px;
-    }
-
-    .bagel-radial-navigation {
-        width: 94vw;
-    }
-
-    .bagel-radial-label {
-        min-height: 30px;
-
-        padding: 7px 10px;
-
-        font-size: 9px;
-        letter-spacing: 0;
-    }
-
-    .bagel-radial-label.is-active {
-        padding-inline: 20px;
-
-        font-size: 10px;
-    }
-
-    /* Hide the outermost labels on mobile */
-
-    .bagel-radial-label:first-of-type,
-    .bagel-radial-label:last-of-type {
-        display: none;
-    }
-
-    .bagel-product-info {
-        top: 110px;
-
-        width: 78%;
-    }
-
-    .bagel-product-info h2 {
-        font-size: clamp(28px, 7vw, 42px);
-    }
-
-    .bagel-product-info p {
-        max-width: 250px;
-
-        margin: 10px auto 14px;
-
-        font-size: 13px;
-    }
-
-    .bagel-product-visual {
-        width: min(110vw, 620px, 65svh);
-    }
-
-    .floating-ingredient {
-        width: clamp(22px,
-                7vw,
-                45px);
-    }
-
-    .floating-ingredient:nth-child(n+7) {
-        display: none;
-    }
-
-    .bagel-arrow {
-        bottom: 85px;
-
-        width: 42px;
-        height: 42px;
-    }
-
-    .bagel-arrow-prev {
-        left: 5%;
-    }
-
-    .bagel-arrow-next {
-        right: 5%;
-    }
-
-    .bagel-arrow svg {
-        width: 18px;
-        height: 18px;
-    }
-
-    .bagel-pagination {
-        bottom: 20px;
-
-        gap: 8px;
-        padding: 7px 12px;
-    }
-
-    .bagel-pagination-dots {
-        gap: 0;
-    }
-
-    .bagel-pagination-dot {
-        width: 18px;
-    }
-
 }
 
 /* ========================================
@@ -790,22 +769,487 @@
     }
 
     .bagel-product-info {
-        top: 65px;
+        top: 42px;
     }
 
     .bagel-product-info h2 {
-        font-size: 40px;
+        font-size: 38px;
     }
 
     .bagel-product-info p {
-        margin: 10px auto 12px;
+        margin: 8px auto 10px;
     }
 
     .bagel-arrow,
     .bagel-pagination {
         bottom: 30px;
     }
+}
 
+/* ========================================
+   MOBILE LAYOUT
+======================================== */
+
+@media (max-width: 768px) {
+
+    .bagel-collection {
+        height: auto;
+        min-height: 100svh;
+
+        padding-top: 115px;
+        padding-bottom: 20px;
+
+        overflow: hidden;
+    }
+
+    /* ====================================
+       MOBILE HEADING
+    ==================================== */
+
+    .bagel-collection-heading {
+        padding-inline: 4%;
+    }
+
+    .bagel-collection-heading h1 {
+        max-width: 600px;
+
+        margin: 0 auto;
+
+        font-size: clamp(28px, 7.8vw, 48px);
+        line-height: 1;
+    }
+
+    .bagel-collection-eyebrow {
+        margin-bottom: 10px;
+
+        font-size: 10px;
+        letter-spacing: 0.18em;
+    }
+
+    /* ====================================
+       MOBILE SHOWCASE STAGE
+    ==================================== */
+
+    .bagel-collection-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        flex: 1;
+
+        width: 100%;
+        min-height: 0;
+
+        margin-top: 24px;
+        padding: 0 12px;
+
+        box-sizing: border-box;
+    }
+
+    /* ====================================
+       MOBILE RADIAL NAVIGATION
+    ==================================== */
+
+    .bagel-radial-navigation {
+        position: relative;
+
+        top: auto;
+        bottom: auto;
+        left: auto;
+
+        width: min(92vw, 500px);
+        height: 76px;
+
+        flex-shrink: 0;
+
+        transform: none;
+
+        margin-top: 22px;
+    }
+
+    .bagel-radial-guide {
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+
+        opacity: 0.8;
+    }
+
+    .bagel-radial-label {
+        min-height: 36px;
+
+        padding: 8px 10px;
+
+        font-size: 10px;
+        letter-spacing: 0;
+
+        box-sizing: border-box;
+
+        transform:
+            translate(-50%, -50%) rotate(calc(var(--label-angle) * 0.45));
+    }
+
+    .bagel-radial-label.is-active {
+        min-height: 36px;
+
+        padding-inline: 22px;
+
+        font-size: 11px;
+    }
+
+    .bagel-radial-label:first-of-type,
+    .bagel-radial-label:last-of-type {
+        display: none;
+    }
+
+    /* ====================================
+       MOBILE PRODUCT INFORMATION
+    ==================================== */
+
+    .bagel-product-info {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        transform: none;
+
+        width: min(88%, 420px);
+
+        margin-top: 0;
+
+        min-height: 145px;
+
+        box-sizing: border-box;
+    }
+
+    .bagel-product-category {
+        margin-bottom: 7px;
+
+        font-size: 10px;
+        letter-spacing: 0.2em;
+    }
+
+    .bagel-product-info h2 {
+        font-size: clamp(28px, 7.5vw, 40px);
+
+        line-height: 1.05;
+    }
+
+    .bagel-product-info p {
+        max-width: 290px;
+
+        margin: 10px auto 12px;
+
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    .bagel-product-price {
+        font-size: 22px;
+    }
+
+    /* ====================================
+       MOBILE BAGEL IMAGE
+    ==================================== */
+
+    .bagel-product-visual {
+        position: relative;
+
+        top: auto;
+        bottom: auto;
+        left: auto;
+
+        width: min(82vw, 360px);
+        aspect-ratio: 1;
+
+        flex-shrink: 0;
+
+        transform: none;
+
+        margin-top: 8px;
+        margin-bottom: 12px;
+    }
+
+    .bagel-product-image {
+        object-fit: contain;
+
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+    }
+
+    /* ====================================
+       MOBILE FLOATING INGREDIENTS
+    ==================================== */
+
+    .bagel-ingredients {
+        top: 185px;
+        bottom: 105px;
+
+        left: 12px;
+        right: 12px;
+    }
+
+    .floating-ingredient {
+        width: clamp(12px,
+                5vw,
+                30px);
+    }
+
+    .floating-ingredient:nth-child(n+9) {
+        display: none;
+    }
+
+    .floating-ingredient.floating-seed {
+        width: calc(var(--ingredient-size) * 0.5);
+    }
+
+    .floating-ingredient.floating-speciality {
+        width: calc(var(--ingredient-size) * 0.55);
+    }
+
+    .floating-seed:nth-child(n),
+    .floating-speciality:nth-child(n) {
+        display: block;
+    }
+
+    .floating-seed:nth-child(n+11),
+    .floating-speciality:nth-child(n+11) {
+        display: none;
+    }
+
+    /* ====================================
+       MOBILE CAROUSEL CONTROLS
+    ==================================== */
+
+    .bagel-menu-controls {
+        position: relative;
+
+        inset: auto;
+
+        display: grid;
+
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        grid-template-rows: auto auto;
+
+        align-items: center;
+        justify-items: center;
+
+        column-gap: 8px;
+        row-gap: 12px;
+
+        width: min(100%, 380px);
+
+        margin-top: auto;
+        padding-top: 8px;
+    }
+
+    .bagel-arrow {
+        position: relative;
+
+        bottom: auto;
+        left: auto;
+        right: auto;
+
+        width: 44px;
+        height: 44px;
+
+        box-sizing: border-box;
+    }
+
+    .bagel-arrow-prev {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .bagel-arrow-next {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .bagel-arrow svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* ====================================
+       MOBILE PAGINATION
+    ==================================== */
+
+    .bagel-pagination {
+        position: relative;
+
+        bottom: auto;
+        left: auto;
+
+        transform: none;
+
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        gap: 10px;
+
+        width: max-content;
+        max-width: 100%;
+
+        padding: 6px 14px;
+
+        box-sizing: border-box;
+    }
+
+    .bagel-slide-number {
+        font-size: 11px;
+    }
+
+    .bagel-pagination-dots {
+        gap: 0;
+    }
+
+    .bagel-pagination-dot {
+        width: 20px;
+        height: 36px;
+    }
+
+    .bagel-pagination-dot::before {
+        width: 5px;
+        height: 5px;
+    }
+
+    .bagel-pagination-dot.is-active::before {
+        width: 16px;
+    }
+
+    .bagel-play-button {
+        width: 36px;
+        height: 36px;
+
+        flex-shrink: 0;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .bagel-collection {
+        padding-top: 105px;
+        padding-bottom: 16px;
+    }
+
+    .bagel-collection-heading h1 {
+        font-size: clamp(24px, 7.8vw, 30px);
+    }
+
+    .bagel-collection-stage {
+        margin-top: 20px;
+    }
+
+    .bagel-radial-navigation {
+        height: 70px;
+    }
+
+    .bagel-radial-label {
+        font-size: 9px;
+
+        padding-inline: 7px;
+    }
+
+    .bagel-radial-label.is-active {
+        font-size: 10px;
+
+        padding-inline: 18px;
+    }
+
+    .bagel-product-info {
+        min-height: 135px;
+    }
+
+    .bagel-product-info h2 {
+        font-size: 27px;
+    }
+
+    .bagel-product-info p {
+        font-size: 13px;
+    }
+
+    .bagel-product-price {
+        font-size: 20px;
+    }
+
+    .bagel-product-visual {
+        width: min(82vw, 300px);
+
+        margin-top: 4px;
+        margin-bottom: 4px;
+    }
+
+    .bagel-menu-controls {
+        row-gap: 8px;
+    }
+
+    .bagel-pagination {
+        gap: 6px;
+
+        padding-inline: 10px;
+    }
+
+    .bagel-pagination-dot {
+        width: 17px;
+    }
+
+    .bagel-pagination-dot.is-active::before {
+        width: 14px;
+    }
+}
+
+/* ========================================
+   MOBILE — SHORT VIEWPORTS
+======================================== */
+
+@media (max-width: 768px) and (max-height: 740px) {
+
+    .bagel-collection-stage {
+        margin-top: 18px;
+    }
+
+    .bagel-radial-navigation {
+        height: 64px;
+    }
+
+    .bagel-product-visual {
+        width: min(76vw, 290px);
+    }
+
+    .bagel-product-info {
+        min-height: 130px;
+    }
+}
+
+/* ========================================
+   MOBILE TOUCH INTERACTIONS
+======================================== */
+
+@media (max-width: 768px) and (hover: none) {
+
+    .bagel-arrow:hover {
+        background: rgba(255, 249, 239, 0.06);
+        color: var(--menu-ivory);
+
+        border-color: rgba(214, 174, 120, 0.5);
+
+        transform: none;
+    }
+
+    .bagel-arrow:active {
+        background: var(--menu-caramel);
+        color: var(--menu-dark);
+
+        transform: scale(0.95);
+    }
+
+    .bagel-play-button:hover {
+        background: transparent;
+        color: var(--menu-ivory);
+    }
 }
 
 /* ========================================
@@ -828,391 +1272,244 @@
     .bagel-arrow:hover {
         transform: none;
     }
-
 }
 
 /* ========================================
-   PRODUCT INFORMATION SPACING REFINEMENT
+   MOBILE MENU — FINAL REFINEMENTS
 ======================================== */
-
-.bagel-product-info {
-    top: 48px;
-    width: min(85%, 620px);
-}
-
-.bagel-product-category {
-    margin-bottom: 6px;
-}
-
-.bagel-product-info h2 {
-    font-size: clamp(28px, 3.2vw, 50px);
-    line-height: 1.05;
-}
-
-.bagel-product-info p {
-    max-width: 480px;
-    margin: 10px auto 12px;
-    line-height: 1.4;
-}
-
-.bagel-product-price {
-    font-size: clamp(20px, 1.8vw, 26px);
-}
-
-@media (max-height: 800px) and (min-width: 769px) {
-
-    .bagel-product-info {
-        top: 42px;
-    }
-
-    .bagel-product-info h2 {
-        font-size: 38px;
-    }
-
-    .bagel-product-info p {
-        margin: 8px auto 10px;
-    }
-
-}
 
 @media (max-width: 768px) {
 
+    /* REMOVE CIRCULAR GUIDE */
+
+    .bagel-radial-guide {
+        display: none;
+    }
+
+    /* HORIZONTAL FLAVOUR NAVIGATION */
+
+    .bagel-radial-navigation {
+        position: relative;
+
+        display: grid;
+        grid-template-columns:
+            minmax(0, 1fr) auto minmax(0, 1fr);
+
+        align-items: center;
+        justify-items: center;
+
+        gap: 6px;
+
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+
+        margin-top: 0;
+        margin-bottom: 24px;
+
+        transform: none;
+    }
+
+    .bagel-radial-label {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        transform: none;
+
+        min-height: 40px;
+        min-width: 0;
+        max-width: 100%;
+
+        padding: 8px 4px;
+
+        background: transparent;
+
+        font-size: clamp(9px, 2.6vw, 12px);
+        line-height: 1.2;
+
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+
+        box-sizing: border-box;
+
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
+    }
+
+    .bagel-radial-label.is-active {
+        min-height: 40px;
+        max-width: 38vw;
+
+        padding: 10px 16px;
+
+        font-size: clamp(10px, 2.8vw, 12px);
+
+        background: var(--menu-caramel);
+        color: var(--menu-dark);
+    }
+
+    .bagel-radial-label:first-of-type,
+    .bagel-radial-label:last-of-type {
+        display: none;
+    }
+
+    /* PRODUCT INFORMATION */
+
     .bagel-product-info {
-        top: 95px;
-        width: 80%;
+        width: 88%;
+
+        min-height: 140px;
+
+        margin-top: 0;
+        margin-bottom: 8px;
     }
 
     .bagel-product-info h2 {
-        font-size: clamp(26px, 7vw, 38px);
+        font-size: clamp(28px, 7.5vw, 40px);
     }
 
     .bagel-product-info p {
         max-width: 280px;
+
+        margin: 10px auto 12px;
+
+        font-size: 14px;
+        line-height: 1.45;
+    }
+
+    /* BAGEL IMAGE */
+
+    .bagel-product-visual {
+        width: min(76vw, 340px);
+
+        margin-top: 12px;
+        margin-bottom: 20px;
+    }
+
+    /* FLOATING INGREDIENT AREA */
+
+    .bagel-ingredients {
+        top: 190px;
+        bottom: 110px;
+
+        left: 0;
+        right: 0;
+
+        z-index: 4;
+
+        overflow: visible;
+    }
+
+    /* KEEP INGREDIENTS VISIBLE */
+
+    .floating-ingredient,
+    .floating-ingredient.floating-seed,
+    .floating-ingredient.floating-speciality {
+        width: calc(var(--ingredient-size) * 0.8);
+    }
+
+    .floating-ingredient:nth-child(n) {
+        display: block;
+    }
+
+    .floating-ingredient:nth-child(n+11) {
+        display: none;
+    }
+
+    /* DISTRIBUTE INGREDIENTS AROUND BAGEL */
+
+    .floating-ingredient:nth-child(1) {
+        left: 12%;
+        top: 5%;
+    }
+
+    .floating-ingredient:nth-child(2) {
+        left: 88%;
+        top: 8%;
+    }
+
+    .floating-ingredient:nth-child(3) {
+        left: 7%;
+        top: 26%;
+    }
+
+    .floating-ingredient:nth-child(4) {
+        left: 93%;
+        top: 30%;
+    }
+
+    .floating-ingredient:nth-child(5) {
+        left: 5%;
+        top: 49%;
+    }
+
+    .floating-ingredient:nth-child(6) {
+        left: 95%;
+        top: 54%;
+    }
+
+    .floating-ingredient:nth-child(7) {
+        left: 8%;
+        top: 73%;
+    }
+
+    .floating-ingredient:nth-child(8) {
+        left: 92%;
+        top: 77%;
+    }
+
+    .floating-ingredient:nth-child(9) {
+        left: 19%;
+        top: 94%;
+    }
+
+    .floating-ingredient:nth-child(10) {
+        left: 81%;
+        top: 92%;
+    }
+
+    /* IMPROVE INGREDIENT DEPTH */
+
+    .floating-ingredient img {
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+    }
+
+}
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 380px) {
+
+    .bagel-radial-navigation {
+        gap: 4px;
+        margin-bottom: 20px;
+    }
+
+    .bagel-radial-label {
+        font-size: 9px;
+    }
+
+    .bagel-radial-label.is-active {
+        font-size: 10px;
+        padding-inline: 12px;
+    }
+
+    .bagel-product-info {
+        min-height: 130px;
+    }
+
+    .bagel-product-info p {
         font-size: 13px;
     }
 
-}
-
-/* ========================================
-   FLOATING SEED REFINEMENT
-======================================== */
-
-.floating-ingredient.floating-seed {
-    width: var(--ingredient-size);
-}
-
-.ingredient-layer.is-active .floating-seed img {
-    animation-name: seed-float;
-}
-
-/* Gentle multidirectional floating */
-
-@keyframes seed-float {
-
-    0%,
-    100% {
-        transform:
-            translate(0, 0) rotate(var(--ingredient-rotation));
-    }
-
-    25% {
-        transform:
-            translate(7px, -10px) rotate(calc(var(--ingredient-rotation) + 12deg));
-    }
-
-    50% {
-        transform:
-            translate(-5px, -20px) rotate(calc(var(--ingredient-rotation) + 24deg));
-    }
-
-    75% {
-        transform:
-            translate(-9px, -7px) rotate(calc(var(--ingredient-rotation) + 10deg));
-    }
-
-}
-
-/* ========================================
-   MOBILE SEED DISTRIBUTION
-======================================== */
-
-@media (max-width: 768px) {
-
-    .floating-ingredient.floating-seed {
-        width: calc(var(--ingredient-size) * 0.65);
-    }
-
-    .floating-seed:nth-child(n) {
-        display: block;
-    }
-
-    .floating-seed:nth-child(n+13) {
-        display: none;
-    }
-
-}
-
-/* ========================================
-   DARK ESPRESSO MENU THEME
-======================================== */
-
-.menu-page {
-    --menu-dark: #21160F;
-    --menu-surface: #302219;
-    --menu-glow: #523624;
-    --menu-muted: #D9C8B5;
-
-    background: radial-gradient(ellipse at 50% 85%,
-            var(--menu-glow) 0%,
-            var(--menu-surface) 45%,
-            var(--menu-dark) 100%);
-
-    color: var(--menu-ivory);
-}
-
-/* ========================================
-   SECTION HEADING
-======================================== */
-
-.bagel-collection-eyebrow {
-    color: var(--menu-caramel);
-}
-
-.bagel-collection-heading h1 {
-    color: var(--menu-ivory);
-}
-
-/* ========================================
-   RADIAL NAVIGATION
-======================================== */
-
-.bagel-radial-guide {
-    border-color: rgba(214, 174, 120, 0.35);
-}
-
-.bagel-radial-label {
-    background: var(--menu-surface);
-    color: var(--menu-muted);
-    border-color: transparent;
-}
-
-.bagel-radial-label:hover {
-    color: var(--menu-ivory);
-    border-color: var(--menu-caramel);
-}
-
-.bagel-radial-label.is-active {
-    background: var(--menu-caramel);
-    color: var(--menu-dark);
-    border-color: var(--menu-caramel);
-}
-
-/* ========================================
-   PRODUCT INFORMATION
-======================================== */
-
-.bagel-product-category {
-    color: var(--menu-caramel);
-}
-
-.bagel-product-info h2 {
-    color: var(--menu-ivory);
-}
-
-.bagel-product-info p {
-    color: var(--menu-muted);
-}
-
-.bagel-product-price {
-    color: var(--menu-caramel);
-}
-
-/* ========================================
-   BAGEL IMAGE
-======================================== */
-
-.bagel-product-image {
-    filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.25));
-}
-
-/* ========================================
-   FLOATING INGREDIENTS
-======================================== */
-
-.floating-ingredient img {
-    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.2));
-}
-
-/* ========================================
-   CAROUSEL ARROWS
-======================================== */
-
-.bagel-arrow {
-    background: rgba(255, 249, 239, 0.06);
-    color: var(--menu-ivory);
-
-    border-color: rgba(214, 174, 120, 0.5);
-}
-
-.bagel-arrow:hover {
-    background: var(--menu-caramel);
-    color: var(--menu-dark);
-    border-color: var(--menu-caramel);
-}
-
-/* ========================================
-   PAGINATION
-======================================== */
-
-.bagel-pagination {
-    background: var(--menu-dark);
-    color: var(--menu-ivory);
-
-    border-color: rgba(214, 174, 120, 0.3);
-}
-
-.bagel-slide-number {
-    color: var(--menu-ivory);
-}
-
-.bagel-slide-number span {
-    color: var(--menu-muted);
-}
-
-.bagel-pagination-dot::before {
-    background: rgba(214, 174, 120, 0.45);
-}
-
-.bagel-pagination-dot.is-active::before {
-    background: var(--menu-caramel);
-}
-
-.bagel-play-button {
-    color: var(--menu-ivory);
-}
-
-.bagel-play-button:hover {
-    background: var(--menu-caramel);
-    color: var(--menu-dark);
-}
-
-/* ========================================
-   ACCESSIBILITY
-======================================== */
-
-.menu-page button:focus-visible {
-    outline-color: var(--menu-caramel);
-}
-
-/* ========================================
-   SPECIALITY INGREDIENT REFINEMENT
-======================================== */
-
-.floating-ingredient.floating-speciality {
-    width: var(--ingredient-size);
-}
-
-
-/* ========================================
-   NATURAL INGREDIENT MOVEMENT
-======================================== */
-
-.ingredient-layer.is-active .floating-speciality img {
-
-    animation-name: speciality-float;
-
-}
-
-
-/* ========================================
-   GENTLE MULTIDIRECTIONAL FLOATING
-======================================== */
-
-@keyframes speciality-float {
-
-    0%,
-    100% {
-
-        transform:
-            translate(0, 0) rotate(var(--ingredient-rotation));
-
-    }
-
-    25% {
-
-        transform:
-            translate(5px, -7px) rotate(calc(var(--ingredient-rotation) + 8deg));
-
-    }
-
-    50% {
-
-        transform:
-            translate(-4px, -14px) rotate(calc(var(--ingredient-rotation) + 15deg));
-
-    }
-
-    75% {
-
-        transform:
-            translate(-6px, -5px) rotate(calc(var(--ingredient-rotation) + 5deg));
-
-    }
-
-}
-
-
-/* ========================================
-   SMALL INGREDIENT SHADOWS
-======================================== */
-
-.floating-speciality img {
-
-    filter:
-        drop-shadow(0 3px 5px rgba(0, 0, 0, 0.18));
-
-}
-
-
-/* ========================================
-   TABLET INGREDIENT SCALING
-======================================== */
-
-@media (max-width: 1024px) {
-
-    .floating-ingredient.floating-speciality {
-
-        width:
-            calc(var(--ingredient-size) * 0.85);
-
-    }
-
-}
-
-
-/* ========================================
-   MOBILE INGREDIENT SCALING
-======================================== */
-
-@media (max-width: 768px) {
-
-    .floating-ingredient.floating-speciality {
-
-        width:
-            calc(var(--ingredient-size) * 0.65);
-
-    }
-
-    .floating-speciality:nth-child(n) {
-
-        display: block;
-
-    }
-
-    .floating-speciality:nth-child(n+13) {
-
-        display: none;
-
+    .bagel-product-visual {
+        width: min(76vw, 300px);
     }
 
 }

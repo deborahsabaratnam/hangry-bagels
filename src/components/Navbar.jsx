@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import '../styles/Navbar.css';
 
 const INSTAGRAM_URL =
-    'https://www.instagram.com/thehangrybagels/';
+    '';
 
 function ArrowIcon({ size = 17 }) {
     return (
@@ -79,7 +79,7 @@ function Navbar() {
                     aria-label="Hangry Bagels home"
                     onClick={closeMenu}
                 >
-                    HANGRY BAGELS
+                    BAGEL & Co
                 </Link>
 
                 <nav
@@ -129,7 +129,6 @@ function Navbar() {
                         onClick={closeMenu}
                     >
                         <span>Pre-order</span>
-                        <ArrowIcon />
                     </Link>
 
                 </nav>

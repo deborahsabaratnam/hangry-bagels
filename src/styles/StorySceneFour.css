@@ -569,7 +569,6 @@
     }
 }
 
-
 /* ==================================
    MOBILE
 ================================== */
@@ -590,18 +589,37 @@
         width: 100%;
     }
 
+    /* CENTRED LARGE HEADLINE */
+
     .scene-four-headline {
 
-        left: 3%;
+        left: 0;
+        right: 0;
 
-        top: 15px;
+        top: 30px;
+
+        width: 100%;
 
         flex-direction: row;
 
+        justify-content: center;
+        align-items: baseline;
+
         gap: 0.15em;
 
-        font-size: clamp(30px, 9vw, 55px);
+        font-size: clamp(42px, 13vw, 80px);
+
+        text-align: center;
+
+        white-space: nowrap;
     }
+
+    .scene-four-word.drop-word {
+
+        font-size: 1.1em;
+    }
+
+    /* SOLD OUT STAMP */
 
     .scene-four-stamp {
 
@@ -630,6 +648,8 @@
         font-size: 8px;
     }
 
+    /* HAND-DRAWN ARROW */
+
     .scene-four-arrow {
 
         left: 5%;
@@ -639,16 +659,17 @@
         width: 85px;
     }
 
-    .scene-four-star.star-one {
+    /* REMOVE UPPER STARS */
 
-        left: auto;
+    .scene-four-star.star-one,
+    .scene-four-star.star-three,
+    .scene-four-star.star-four,
+    .scene-four-star.star-five {
 
-        right: 5%;
-
-        top: 15px;
-
-        width: 30px;
+        display: none;
     }
+
+    /* RETAIN BOTTOM STAR */
 
     .scene-four-star.star-two {
 
@@ -659,24 +680,7 @@
         width: 35px;
     }
 
-    .scene-four-star.star-three {
-
-        right: 12%;
-
-        top: 65px;
-
-        width: 25px;
-    }
-
-    .scene-four-star.star-four {
-
-        display: none;
-    }
-
-    .scene-four-star.star-five {
-
-        display: none;
-    }
+    /* DESCRIPTION */
 
     .scene-four-description {
 
@@ -693,7 +697,6 @@
     }
 }
 
-
 /* ==================================
    REDUCED MOTION
 ================================== */
@@ -705,5 +708,34 @@
     .scene-four-star svg {
 
         animation: none;
+    }
+}
+
+/* ==================================
+   MOBILE — HEADLINE SPACING FIX
+================================== */
+
+@media (max-width: 768px) {
+
+    .story-journey .scene-four-composition {
+
+        padding-top: 110px;
+
+        padding-bottom: 115px;
+    }
+
+    .story-journey .scene-four-headline {
+
+        top: 25px;
+
+        left: 0;
+
+        right: 0;
+
+        width: 100%;
+
+        justify-content: center;
+
+        align-items: baseline;
     }
 }

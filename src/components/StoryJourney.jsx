@@ -1,3 +1,4 @@
+
 import { useRef, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -13,9 +14,9 @@ import '../styles/StoryJourney.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// ==================================
-// STORY SCENE COMPONENTS
-// ==================================
+/* ==================================
+   STORY SCENE COMPONENTS
+================================== */
 
 const storyScenes = [
     StorySceneOne,
@@ -26,17 +27,17 @@ const storyScenes = [
     StorySceneSix,
 ];
 
-// ==================================
-// STORY BACKGROUND COLOURS
-// ==================================
+/* ==================================
+   STORY BACKGROUND COLOURS
+================================== */
 
 const sceneBackgrounds = [
-    '#F5E9D7', // Scene 01 — Warm ivory
-    '#F2D9B5', // Scene 02 — Biscuit cream
-    '#DDB78F', // Scene 03 — Toasted caramel
-    '#EAD3B5', // Scene 04 — Warm almond
-    '#F5DFAC', // Scene 05 — Honey cream
-    '#F5D77C', // Scene 06 — Golden honey
+    '#F5E9D7',
+    '#F2D9B5',
+    '#DDB78F',
+    '#EAD3B5',
+    '#F5DFAC',
+    '#F5D77C',
 ];
 
 function StoryJourney({ backgroundRef }) {
@@ -49,8 +50,17 @@ function StoryJourney({ backgroundRef }) {
         const media = gsap.matchMedia();
 
         media.add(
-            '(prefers-reduced-motion: no-preference)',
-            () => {
+            {
+                mobile: '(max-width: 768px)',
+                desktop: '(min-width: 769px)',
+                motion: '(prefers-reduced-motion: no-preference)',
+            },
+            (context) => {
+
+                const { mobile, motion } =
+                    context.conditions;
+
+                if (!motion) return;
 
                 const ctx = gsap.context(() => {
 
@@ -66,8 +76,6 @@ function StoryJourney({ backgroundRef }) {
 
                     if (!scenes.length) return;
 
-                    // Initialise the story background.
-
                     gsap.set(background, {
                         '--scene-background': sceneBackgrounds[0],
                     });
@@ -80,9 +88,9 @@ function StoryJourney({ backgroundRef }) {
                             stage.querySelectorAll(selector)
                         );
 
-                    // ==========================
-                    // INITIAL SCENE STATES
-                    // ==========================
+                    /* ==================================
+                       INITIAL SCENE STATES
+                    ================================== */
 
                     scenes.forEach((scene, index) => {
 
@@ -102,7 +110,9 @@ function StoryJourney({ backgroundRef }) {
 
                                 opacity: 1,
 
-                                y: index === 0 ? 50 : 0,
+                                y: index === 0
+                                    ? (mobile ? 0 : 50)
+                                    : 0,
 
                                 scale: index === 0 ? 1 : 0.75,
 
@@ -126,9 +136,9 @@ function StoryJourney({ backgroundRef }) {
 
                     });
 
-                    // ==========================
-                    // SCENE THREE ELEMENTS
-                    // ==========================
+                    /* ==================================
+                       SCENE THREE ELEMENTS
+                    ================================== */
 
                     const hourHand =
                         select('.scene-three-hour-hand');
@@ -141,9 +151,6 @@ function StoryJourney({ backgroundRef }) {
 
                     const sceneThreeDescription =
                         select('.scene-three-description');
-
-                    // Native SVG rotation.
-                    // Preserves the correct clock pivot.
 
                     gsap.set(
                         [hourHand, minuteHand].filter(Boolean),
@@ -176,9 +183,9 @@ function StoryJourney({ backgroundRef }) {
 
                     });
 
-                    // ==========================
-                    // SCENE FOUR ELEMENTS
-                    // ==========================
+                    /* ==================================
+                       SCENE FOUR ELEMENTS
+                    ================================== */
 
                     const soldOutStamp =
                         select('.scene-four-stamp');
@@ -206,9 +213,9 @@ function StoryJourney({ backgroundRef }) {
 
                     });
 
-                    // ==========================
-                    // SCENE FIVE ELEMENTS
-                    // ==========================
+                    /* ==================================
+                       SCENE FIVE ELEMENTS
+                    ================================== */
 
                     const checkmarks =
                         selectAll('.scene-five-checkmark');
@@ -252,9 +259,9 @@ function StoryJourney({ backgroundRef }) {
 
                     });
 
-                    // ==========================
-                    // SCENE SIX ELEMENTS
-                    // ==========================
+                    /* ==================================
+                       SCENE SIX ELEMENTS
+                    ================================== */
 
                     const certifiedBadge =
                         select('.scene-six-badge');
@@ -305,9 +312,9 @@ function StoryJourney({ backgroundRef }) {
 
                     });
 
-                    // ==========================
-                    // MASTER SCROLL TIMELINE
-                    // ==========================
+                    /* ==================================
+                       MASTER SCROLL TIMELINE
+                    ================================== */
 
                     const timeline = gsap.timeline({
 
@@ -327,22 +334,25 @@ function StoryJourney({ backgroundRef }) {
 
                     });
 
-                    // ==========================
-                    // SCENE ONE ENTRANCE
-                    // ==========================
+                    /* ==================================
+                       SCENE ONE ENTRANCE
+
+                       Mobile: Immediately visible.
+                       Desktop: Original entrance.
+                    ================================== */
 
                     timeline.fromTo(
                         scenes[0],
                         {
 
-                            opacity: 0,
+                            opacity: mobile ? 1 : 0,
 
                         },
                         {
 
                             opacity: 1,
 
-                            duration: 0.8,
+                            duration: mobile ? 0.15 : 0.8,
 
                             ease: 'power2.out',
 
@@ -358,7 +368,7 @@ function StoryJourney({ backgroundRef }) {
 
                             scale: 1,
 
-                            duration: 1,
+                            duration: mobile ? 0.3 : 1,
 
                             ease: 'power2.out',
 
@@ -372,9 +382,9 @@ function StoryJourney({ backgroundRef }) {
 
                     });
 
-                    // ==========================
-                    // ALL SCENE TRANSITIONS
-                    // ==========================
+                    /* ==================================
+                       ALL SCENE TRANSITIONS
+                    ================================== */
 
                     for (
                         let index = 1;
@@ -401,14 +411,13 @@ function StoryJourney({ backgroundRef }) {
                         const transitionStart =
                             timeline.duration();
 
-                        // Smooth background colour transition.
-
-                        // Smooth shared background colour transition.
+                        /* Background transition */
 
                         timeline.to(
                             background,
                             {
-                                '--scene-background': sceneBackgrounds[index],
+                                '--scene-background':
+                                    sceneBackgrounds[index],
 
                                 duration: 1.2,
 
@@ -417,7 +426,7 @@ function StoryJourney({ backgroundRef }) {
                             transitionStart
                         );
 
-                        // Previous scene fades away.
+                        /* Previous scene fades away */
 
                         timeline.to(
                             previousScene,
@@ -433,7 +442,7 @@ function StoryJourney({ backgroundRef }) {
                             transitionStart
                         );
 
-                        // New scene fades in.
+                        /* New scene fades in */
 
                         timeline.to(
                             currentScene,
@@ -449,7 +458,7 @@ function StoryJourney({ backgroundRef }) {
                             transitionStart
                         );
 
-                        // Image emerges from the centre.
+                        /* Image emerges */
 
                         timeline.to(
                             currentImage,
@@ -467,7 +476,7 @@ function StoryJourney({ backgroundRef }) {
                             transitionStart
                         );
 
-                        // Supporting elements expand.
+                        /* Supporting elements */
 
                         timeline.to(
                             supportingElements,
@@ -487,26 +496,22 @@ function StoryJourney({ backgroundRef }) {
                             transitionStart + 0.15
                         );
 
-                        // ==========================
-                        // SCENE THREE — CLOCK
-                        // ==========================
+                        /* ==================================
+                           SCENE THREE — CLOCK
+                        ================================== */
 
                         if (index === 2) {
 
                             const clockStart =
                                 timeline.duration() + 0.15;
 
-                            // Three full minute-hand rotations.
-
                             timeline.to(
                                 minuteHand,
                                 {
 
                                     attr: {
-
                                         transform:
                                             'rotate(1080 150 150)',
-
                                     },
 
                                     duration: 2.5,
@@ -516,18 +521,14 @@ function StoryJourney({ backgroundRef }) {
                                 },
                                 clockStart
                             );
-
-                            // Three elapsed hours.
 
                             timeline.to(
                                 hourHand,
                                 {
 
                                     attr: {
-
                                         transform:
                                             'rotate(90 150 150)',
-
                                     },
 
                                     duration: 2.5,
@@ -537,8 +538,6 @@ function StoryJourney({ backgroundRef }) {
                                 },
                                 clockStart
                             );
-
-                            // ROCK HARD impact.
 
                             const impactStart =
                                 clockStart + 2.5;
@@ -613,9 +612,9 @@ function StoryJourney({ backgroundRef }) {
 
                         }
 
-                        // ==========================
-                        // SCENE FOUR — SOLD OUT
-                        // ==========================
+                        /* ==================================
+                           SCENE FOUR — SOLD OUT
+                        ================================== */
 
                         else if (index === 3) {
 
@@ -684,9 +683,9 @@ function StoryJourney({ backgroundRef }) {
 
                         }
 
-                        // ==========================
-                        // SCENE FIVE — CHECKLIST
-                        // ==========================
+                        /* ==================================
+                           SCENE FIVE — CHECKLIST
+                        ================================== */
 
                         else if (index === 4) {
 
@@ -699,8 +698,6 @@ function StoryJourney({ backgroundRef }) {
                                     const itemStart =
                                         checklistStart +
                                         itemIndex * 0.65;
-
-                                    // Highlight current row.
 
                                     timeline.to(
                                         checklistRows[itemIndex],
@@ -716,8 +713,6 @@ function StoryJourney({ backgroundRef }) {
                                         itemStart
                                     );
 
-                                    // Draw the checkmark.
-
                                     timeline.to(
                                         checkmark,
                                         {
@@ -731,8 +726,6 @@ function StoryJourney({ backgroundRef }) {
                                         },
                                         itemStart
                                     );
-
-                                    // Reveal corresponding word.
 
                                     if (sceneFiveWords[itemIndex]) {
 
@@ -757,8 +750,6 @@ function StoryJourney({ backgroundRef }) {
                                 }
                             );
 
-                            // Description after all four ticks.
-
                             timeline.to(sceneFiveDescription, {
 
                                 opacity: 1,
@@ -779,16 +770,14 @@ function StoryJourney({ backgroundRef }) {
 
                         }
 
-                        // ==========================
-                        // SCENE SIX — CERTIFICATION
-                        // ==========================
+                        /* ==================================
+                           SCENE SIX — CERTIFICATION
+                        ================================== */
 
                         else if (index === 5) {
 
                             const badgeStart =
                                 timeline.duration() + 0.2;
-
-                            // Badge lands with impact.
 
                             timeline.to(
                                 certifiedBadge,
@@ -808,8 +797,6 @@ function StoryJourney({ backgroundRef }) {
                                 badgeStart
                             );
 
-                            // Small rebound.
-
                             timeline.to(certifiedBadge, {
 
                                 scale: 1.08,
@@ -821,8 +808,6 @@ function StoryJourney({ backgroundRef }) {
                                 ease: 'power2.out',
 
                             });
-
-                            // Settle into position.
 
                             timeline.to(certifiedBadge, {
 
@@ -836,14 +821,10 @@ function StoryJourney({ backgroundRef }) {
 
                             });
 
-                            // ======================
-                            // CONFETTI CELEBRATION
-                            // ======================
+                            /* CONFETTI CELEBRATION */
 
                             const confettiStart =
                                 badgeStart + 0.4;
-
-                            // Burst upwards from both sides.
 
                             timeline.to(
                                 confetti,
@@ -901,7 +882,7 @@ function StoryJourney({ backgroundRef }) {
                                 confettiStart
                             );
 
-                            // Confetti falls naturally.
+                            /* Confetti falls */
 
                             timeline.to(
                                 confetti,
@@ -946,7 +927,7 @@ function StoryJourney({ backgroundRef }) {
                                 confettiStart + 1.45
                             );
 
-                            // Fade as confetti leaves viewport.
+                            /* Fade confetti */
 
                             timeline.to(
                                 confetti,
@@ -964,7 +945,7 @@ function StoryJourney({ backgroundRef }) {
                                 confettiStart + 2.9
                             );
 
-                            // Final description.
+                            /* Final description */
 
                             timeline.to(
                                 sceneSixDescription,
@@ -982,8 +963,6 @@ function StoryJourney({ backgroundRef }) {
                                 badgeStart + 0.9
                             );
 
-                            // Longer final scene hold.
-
                             timeline.to({}, {
 
                                 duration: 2,
@@ -992,9 +971,9 @@ function StoryJourney({ backgroundRef }) {
 
                         }
 
-                        // ==========================
-                        // STANDARD SCENE HOLD
-                        // ==========================
+                        /* ==================================
+                           STANDARD SCENE HOLD
+                        ================================== */
 
                         else {
 
@@ -1008,7 +987,9 @@ function StoryJourney({ backgroundRef }) {
 
                     }
 
-                    // Final hold before releasing sticky stage.
+                    /* ==================================
+                       FINAL HOLD
+                    ================================== */
 
                     timeline.to({}, {
 
@@ -1018,9 +999,9 @@ function StoryJourney({ backgroundRef }) {
 
                 }, journeyRef);
 
-                // ==========================
-                // REFRESH AFTER FONT LOADING
-                // ==========================
+                /* ==================================
+                   REFRESH AFTER FONT LOADING
+                ================================== */
 
                 let active = true;
 
@@ -1050,6 +1031,10 @@ function StoryJourney({ backgroundRef }) {
         return () => media.revert();
 
     }, [backgroundRef]);
+
+    /* ==================================
+       COMPONENT MARKUP
+    ================================== */
 
     return (
 

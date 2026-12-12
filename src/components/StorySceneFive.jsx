@@ -208,7 +208,7 @@ function StorySceneFive() {
 
                 <div className="scene-five-progress-labels">
 
-                    <span>THE HANGRY JOURNEY</span>
+                    <span>THE BAGEL JOURNEY</span>
 
                     <span>05 / 06</span>
 

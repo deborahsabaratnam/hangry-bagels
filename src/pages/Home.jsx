@@ -501,7 +501,7 @@ function Home() {
 
                         <p className="hero-supporting-text">
 
-                            Baked in Colombo
+                            Bagels worth Craving
 
                         </p>
 
@@ -539,25 +539,6 @@ function Home() {
                 ref={sesameSectionRef}
             >
 
-                {/* EDITORIAL LABEL */}
-
-                <div className="sesame-section-label">
-
-                    <span className="sesame-label-number">
-
-                        01
-
-                    </span>
-
-                    <span className="sesame-label-divider" />
-
-                    <span>
-
-                        THE GOOD STUFF
-
-                    </span>
-
-                </div>
 
 
                 {/* MAIN POSTER COMPOSITION */}
@@ -657,7 +638,7 @@ function Home() {
 
                     <span>
 
-                        HANGRY BAGELS
+                        BAGEL & Co
 
                     </span>
 
@@ -680,18 +661,6 @@ function Home() {
                 className="home-section compact-section poppy-section ivory"
                 ref={poppySectionRef}
             >
-
-                {/* EDITORIAL LABEL */}
-
-                <div className="poppy-section-label">
-
-                    <span>02</span>
-
-                    <span className="poppy-label-divider" />
-
-                    <span>A LITTLE EXTRA</span>
-
-                </div>
 
 
                 {/* OVERSIZED HEADLINE */}
@@ -752,23 +721,6 @@ function Home() {
 
                         <span>Explore Our Menu</span>
 
-                        <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                        >
-
-                            <path
-                                d="M6 18L18 6M7 6H18V17"
-                                stroke="currentColor"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-
-                        </svg>
 
                     </Link>
 
@@ -786,17 +738,7 @@ function Home() {
                 ref={flavourSectionRef}
             >
 
-                {/* EDITORIAL LABEL */}
 
-                <div className="flavour-section-label">
-
-                    <span>03</span>
-
-                    <span className="flavour-label-divider" />
-
-                    <span>TURN UP THE FLAVOUR</span>
-
-                </div>
 
 
                 {/* MONUMENTAL TYPOGRAPHY */}
@@ -878,7 +820,7 @@ function Home() {
 
                             <span className="finale-headline-line">
 
-                                STILL HUNGRY?
+                                Freshly Made.
 
                             </span>
 
@@ -888,7 +830,7 @@ function Home() {
 
                             <span className="finale-headline-line">
 
-                                OR JUST HANGRY?
+                                Hard to Resist.
 
                             </span>
 
@@ -921,23 +863,6 @@ function Home() {
 
                             <span>GET YOUR BAGEL</span>
 
-                            <svg
-                                width="20"
-                                height="20"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                aria-hidden="true"
-                            >
-
-                                <path
-                                    d="M6 18L18 6M7 6H18V17"
-                                    stroke="currentColor"
-                                    strokeWidth="1.8"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-
-                            </svg>
 
                         </Link>
 

@@ -560,16 +560,15 @@
 ======================================== */
 
 .preorder-submit {
-    display: flex;
+    display: inline-flex;
 
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
 
-    gap: 20px;
+    width: fit-content;
+    max-width: 100%;
 
-    width: 100%;
-
-    margin-top: 20px;
+    margin: 20px auto 0;
 
     padding: 19px 25px;
 
@@ -577,11 +576,9 @@
     color: var(--order-ivory);
 
     border: 1px solid var(--order-espresso);
-
     border-radius: 100px;
 
     font-family: inherit;
-
     font-size: 15px;
     font-weight: 700;
 
@@ -590,12 +587,6 @@
     transition:
         background-color 0.3s ease,
         color 0.3s ease;
-}
-
-.preorder-submit svg {
-    flex-shrink: 0;
-
-    transition: transform 0.3s ease;
 }
 
 .preorder-submit:hover {
@@ -749,7 +740,7 @@
 
         top: auto;
 
-        min-height: 420px;
+        min-height: 240px;
 
         align-items: center;
 

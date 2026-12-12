@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import '../styles/Footer.css';
 
 const INSTAGRAM_URL =
-    'https://www.instagram.com/thehangrybagels/';
+    '';
 
 const WHATSAPP_URL =
     'https://wa.me/94776307288';
@@ -174,7 +174,7 @@ function Footer() {
                         aria-label="Hangry Bagels home"
                     >
 
-                        HANGRY BAGELS
+                        BAGELS & Co
 
                     </Link>
 
@@ -189,7 +189,7 @@ function Footer() {
 
                     <p>
 
-                        © {currentYear} Hangry Bagels.
+                        © {currentYear} Bagels & Co.
                         All rights reserved.
 
                     </p>

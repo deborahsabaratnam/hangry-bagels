@@ -1,3 +1,4 @@
+
 import { useRef, useLayoutEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -43,8 +44,17 @@ function StoryIntro() {
         const media = gsap.matchMedia();
 
         media.add(
-            '(prefers-reduced-motion: no-preference)',
-            () => {
+            {
+                mobile: '(max-width: 768px)',
+                desktop: '(min-width: 769px)',
+                motion: '(prefers-reduced-motion: no-preference)',
+            },
+            (context) => {
+
+                const { mobile, motion } =
+                    context.conditions;
+
+                if (!motion) return;
 
                 const ctx = gsap.context(() => {
 
@@ -58,9 +68,9 @@ function StoryIntro() {
                             '.story-wave-letter'
                         );
 
-                    // ==========================
-                    // INITIAL STATES
-                    // ==========================
+                    /* ==================================
+                       INITIAL STATES
+                    ================================== */
 
                     gsap.set(waveLetters, {
                         opacity: 0,
@@ -71,9 +81,9 @@ function StoryIntro() {
                         y: 20,
                     });
 
-                    // ==========================
-                    // PAGE ENTRANCE
-                    // ==========================
+                    /* ==================================
+                       PAGE ENTRANCE
+                    ================================== */
 
                     const entrance = gsap.timeline({
                         defaults: {
@@ -103,9 +113,9 @@ function StoryIntro() {
                             stagger: 0.035,
                         }, 0.1);
 
-                    // ==========================
-                    // CALCULATE LETTER ORIGIN
-                    // ==========================
+                    /* ==================================
+                       CALCULATE LETTER ORIGIN
+                    ================================== */
 
                     function getOrigin(element, axis) {
 
@@ -150,10 +160,9 @@ function StoryIntro() {
                         );
                     }
 
-                    // ==========================
-                    // SCROLL TIMELINE
-                    // NO GSAP PINNING
-                    // ==========================
+                    /* ==================================
+                       SCROLL TIMELINE
+                    ================================== */
 
                     const timeline = gsap.timeline({
 
@@ -171,17 +180,17 @@ function StoryIntro() {
 
                     });
 
-                    // ==========================
-                    // INITIAL READING TIME
-                    // ==========================
+                    /* ==================================
+                       INITIAL READING TIME
+                    ================================== */
 
                     timeline.to({}, {
                         duration: 0.4,
                     });
 
-                    // ==========================
-                    // BAGEL ROTATION
-                    // ==========================
+                    /* ==================================
+                       BAGEL ROTATION
+                    ================================== */
 
                     timeline.to(bagelRef.current, {
                         rotation: 12,
@@ -189,9 +198,9 @@ function StoryIntro() {
                         ease: 'none',
                     }, 0.4);
 
-                    // ==========================
-                    // WAVY LETTER REVEAL
-                    // ==========================
+                    /* ==================================
+                       WAVY LETTER REVEAL
+                    ================================== */
 
                     timeline.fromTo(
 
@@ -217,19 +226,23 @@ function StoryIntro() {
                             y: index =>
                                 letterShapes[
                                     index % letterShapes.length
-                                ].y,
+                                ].y *
+                                (mobile ? 0.18 : 1),
 
                             rotation: index =>
                                 letterShapes[
                                     index % letterShapes.length
-                                ].rotation,
+                                ].rotation *
+                                (mobile ? 0.2 : 1),
 
                             scaleX: 1,
 
                             scaleY: index =>
-                                letterShapes[
-                                    index % letterShapes.length
-                                ].scaleY,
+                                mobile
+                                    ? 1
+                                    : letterShapes[
+                                        index % letterShapes.length
+                                    ].scaleY,
 
                             opacity: 1,
 
@@ -246,9 +259,9 @@ function StoryIntro() {
 
                     );
 
-                    // ==========================
-                    // SUPPORTING DESCRIPTION
-                    // ==========================
+                    /* ==================================
+                       SUPPORTING DESCRIPTION
+                    ================================== */
 
                     timeline.to(descriptionRef.current, {
                         opacity: 1,
@@ -257,22 +270,21 @@ function StoryIntro() {
                         ease: 'power2.out',
                     });
 
-                    // ==========================
-                    // HOLD FINAL COMPOSITION
-                    // ==========================
+                    /* ==================================
+                       FINAL COMPOSITION HOLD
+
+                       Shorter hold on mobile.
+                    ================================== */
 
                     timeline.to({}, {
-                        duration: 2.5,
+                        duration: mobile ? 0.6 : 2.5,
                     });
-
-                    // The scroll indicator is controlled
-                    // entirely by CSS.
-                    // No GSAP animations target it.
 
                 }, introRef);
 
-                // Refresh ScrollTrigger after
-                // the display font has loaded.
+                /* ==================================
+                   REFRESH AFTER FONT LOADING
+                ================================== */
 
                 let active = true;
 
@@ -295,14 +307,16 @@ function StoryIntro() {
 
     }, []);
 
+    /* ==================================
+       COMPONENT MARKUP
+    ================================== */
+
     return (
 
         <section
             className="story-intro"
             ref={introRef}
         >
-
-            {/* STICKY VIEWPORT */}
 
             <div className="story-intro-sticky">
 
@@ -329,16 +343,12 @@ function StoryIntro() {
 
                 <div className="story-intro-content">
 
-                    {/* TOP LABEL */}
-
                     <p
                         className="story-intro-label"
                         ref={labelRef}
                     >
-                        THE HANGRY CHRONICLES
+                        THE BAGEL CHRONICLES
                     </p>
-
-                    {/* MAIN HEADLINE */}
 
                     <h1
                         className="story-intro-headline"
@@ -431,7 +441,6 @@ function StoryIntro() {
                 </div>
 
                 {/* SCROLL INDICATOR */}
-                {/* ALWAYS VISIBLE — CSS CONTROLLED */}
 
                 <div
                     className="story-intro-scroll"

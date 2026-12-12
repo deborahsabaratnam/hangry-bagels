@@ -194,8 +194,8 @@ function BagelAnimation() {
             });
 
             /* ========================================
-               HERO — INITIAL BAGEL POSITION
-            ======================================== */
+    HERO — INITIAL BAGEL POSITION
+ ======================================== */
 
             const getHeroOffset = () => {
 
@@ -214,39 +214,83 @@ function BagelAnimation() {
 
             };
 
+            /* ========================================
+               HERO — VERTICAL BAGEL POSITION
+            ======================================== */
+
+            const getHeroVerticalOffset = () => {
+
+                const offset = getComputedStyle(home)
+                    .getPropertyValue('--hero-bagel-y')
+                    .trim();
+
+                if (offset.endsWith('vh')) {
+
+                    const stickyHeight =
+                        container.querySelector('.bagel-sticky')
+                            .clientHeight;
+
+                    return stickyHeight *
+                        parseFloat(offset) / 100;
+
+                }
+
+                if (offset.endsWith('vw')) {
+
+                    return window.innerWidth *
+                        parseFloat(offset) / 100;
+
+                }
+
+                return parseFloat(offset) || 0;
+
+            };
+
+            /* INITIAL BAGEL POSITION */
+
             gsap.set(bagelPositionRef.current, {
+
                 x: getHeroOffset(),
+
+                y: getHeroVerticalOffset(),
+
             });
 
             /* ========================================
-               HERO — RIGHT TO CENTRE TRANSITION
+               HERO — TRANSITION TO CENTRE
             ======================================== */
 
             gsap.fromTo(
                 bagelPositionRef.current,
                 {
                     x: getHeroOffset,
+
+                    y: getHeroVerticalOffset,
                 },
                 {
                     x: 0,
+
+                    y: 0,
 
                     ease: 'none',
 
                     immediateRender: true,
 
                     scrollTrigger: {
+
                         trigger: sections[0],
 
                         start: 'top top',
+
                         end: 'bottom 85%',
 
                         scrub: true,
 
                         invalidateOnRefresh: true,
+
                     },
                 }
             );
-
             /* ========================================
                INITIAL BAGEL SHADOW
             ======================================== */
@@ -733,6 +777,7 @@ function BagelAnimation() {
 
             });
 
+
             landingTimeline.to(
                 bagelStackRef.current,
                 {
@@ -750,15 +795,26 @@ function BagelAnimation() {
                         const finalImage =
                             finalBagelRef.current;
 
-                        const finalCenter =
-                            finalImage.offsetTop +
+                        const isMobile = window.matchMedia(
+                            '(max-width: 768px)'
+                        ).matches;
+
+                        const stickyHeight =
+                            container.querySelector('.bagel-sticky')
+                                .clientHeight;
+
+                        const finalCenter = isMobile
+                            ? finalImage.offsetTop
+                            : finalImage.offsetTop +
                             finalImage.offsetHeight * 0.45;
 
                         const stickyCenter =
                             container.clientHeight -
-                            window.innerHeight / 2;
+                            stickyHeight / 2;
 
-                        return finalCenter - stickyCenter + 12;
+                        return finalCenter -
+                            stickyCenter +
+                            (isMobile ? 0 : 12);
 
                     },
 
@@ -769,6 +825,7 @@ function BagelAnimation() {
                 },
                 0
             );
+
 
             /* ========================================
                NATURAL SILHOUETTE SHADOW

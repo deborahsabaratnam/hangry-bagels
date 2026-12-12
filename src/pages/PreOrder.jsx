@@ -675,23 +675,6 @@ function PreOrder() {
 
                         <span>Order via WhatsApp</span>
 
-                        <svg
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                        >
-
-                            <path
-                                d="M6 18L18 6M7 6H18V17"
-                                stroke="currentColor"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-
-                        </svg>
 
                     </button>
 

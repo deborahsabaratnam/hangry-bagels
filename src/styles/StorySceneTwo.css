@@ -41,7 +41,6 @@
     margin: 0 0 40px;
 
     font-size: clamp(10px, 0.85vw, 15px);
-
     font-weight: 700;
     letter-spacing: 0.22em;
 
@@ -111,8 +110,8 @@
     font-family: 'Lilita One', sans-serif;
 
     font-size: clamp(40px, 6.5vw, 120px);
-
     font-weight: 400;
+
     line-height: 0.9;
     letter-spacing: -0.045em;
 
@@ -250,7 +249,8 @@
 
     overflow: visible;
 
-    filter: drop-shadow(4px 7px 0 rgba(48, 34, 25, 0.08));
+    filter:
+        drop-shadow(4px 7px 0 rgba(48, 34, 25, 0.08));
 }
 
 
@@ -275,10 +275,9 @@
     font-family: 'Lilita One', sans-serif;
 
     font-size: clamp(23px, 2.7vw, 46px);
-
     font-weight: 400;
-    line-height: 1;
 
+    line-height: 1;
     letter-spacing: -0.035em;
 
     text-align: center;
@@ -386,7 +385,6 @@
     margin-bottom: 12px;
 
     font-size: 10px;
-
     font-weight: 700;
     letter-spacing: 0.15em;
 }
@@ -532,6 +530,8 @@
         border-radius: 7px;
     }
 
+    /* QUESTION BUBBLE */
+
     .scene-two-bubble {
         top: -10px;
         right: 0;
@@ -543,6 +543,8 @@
         font-size: 25px;
     }
 
+    /* FLOATING WORDS */
+
     .scene-two-word {
         font-size: clamp(28px, 9vw, 55px);
     }
@@ -552,6 +554,8 @@
         left: 0;
     }
 
+    /* Align KNEAD and BAKE */
+
     .scene-two-knead {
         left: 3%;
         bottom: 30px;
@@ -560,20 +564,45 @@
     }
 
     .scene-two-bake {
-        right: 5%;
-        bottom: 25px;
+        right: 3%;
+        bottom: 30px;
+
+        font-size: clamp(28px, 9vw, 55px);
     }
+
+    /* Hide the left arrow */
 
     .scene-two-arrow.arrow-left {
         display: none;
     }
 
-    .scene-two-arrow.arrow-right {
-        right: 38%;
-        bottom: 8px;
+    /* Centre the curved arrow between the words */
 
-        width: 55px;
+    .story-journey .scene-two-arrow.arrow-right,
+    .scene-two-arrow.arrow-right {
+
+        left: 50%;
+        right: auto;
+
+        top: auto;
+        bottom: 25px;
+
+        width: clamp(38px, 13vw, 65px);
+
+        margin-left: 0;
+
+        translate: -50% 0;
+
+        transform: none;
     }
+
+    /* Rotate the SVG instead of the GSAP wrapper */
+
+    .scene-two-arrow.arrow-right svg {
+        transform: rotate(12deg);
+    }
+
+    /* DECORATIVE STARS */
 
     .scene-two-star.star-one {
         left: 10%;
@@ -597,6 +626,8 @@
         width: 20px;
     }
 
+    /* DESCRIPTION */
+
     .scene-two-description {
         max-width: 330px;
 
@@ -605,8 +636,28 @@
         font-size: 17px;
     }
 
+    /* PROGRESS */
+
     .scene-two-progress-labels {
         font-size: 9px;
+    }
+}
+
+
+/* ==================================
+   SMALL MOBILE SCREENS
+================================== */
+
+@media (max-width: 360px) {
+
+    .scene-two-knead,
+    .scene-two-bake {
+        font-size: clamp(24px, 8.5vw, 30px);
+    }
+
+    .scene-two-arrow.arrow-right {
+        width: 42px;
+        bottom: 27px;
     }
 }
 
@@ -622,4 +673,38 @@
     .scene-two-star svg {
         animation: none;
     }
+}
+
+/* ==================================
+   MOBILE TYPOGRAPHY REFINEMENT
+================================== */
+
+@media (max-width: 768px) {
+
+    .scene-two-mix,
+    .scene-two-knead,
+    .scene-two-bake {
+        font-size: clamp(36px, 11vw, 65px);
+    }
+
+    .scene-two-knead {
+        left: 1%;
+        bottom: 30px;
+    }
+
+    .scene-two-bake {
+        right: 1%;
+        bottom: 30px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .scene-two-mix,
+    .scene-two-knead,
+    .scene-two-bake {
+        font-size: clamp(32px, 10.5vw, 38px);
+    }
+
 }
